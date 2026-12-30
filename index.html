@@ -8,32 +8,22 @@
       name="description"
       content="Explore the Lotus desktop VPN client. Try multiple connections, visual routing and per-connection traffic in an interactive preview."
     />
-    <script>
-      // Pick the first frame before the stylesheets load. A manual switch
-      // reverses only this local day or night, including across reloads.
-      const themeKey = "lotus-theme-until";
-      let overrideUntil = 0;
-      try {
-        overrideUntil = Number(localStorage.getItem(themeKey));
-      } catch {}
-      function localPeriod() {
-        const now = new Date();
-        const hour = now.getHours();
-        const day = hour >= 6 && hour < 18;
-        const until = now.setHours(day ? 18 : hour < 6 ? 6 : 30, 0, 0, 0);
-        const light = day !== (overrideUntil === until);
-        return { until, theme: light ? "light" : "dark" };
-      }
-      document.documentElement.dataset.theme = localPeriod().theme;
-    </script>
+    <script src="theme.js?v=6.5.0"></script>
+    <script defer src="releases.js?v=6.5.0"></script>
     <link rel="icon" href="mark.svg" />
-    <link rel="stylesheet" href="style.css?v=6.4.1" />
-    <link rel="stylesheet" href="hero.css?v=6.4.1" />
-    <script defer src="app.js?v=6.4.1"></script>
-    <script type="module" src="pond.js?v=6.4.1"></script>
+    <link rel="stylesheet" href="style.css?v=6.5.0" />
+    <link rel="stylesheet" href="hero.css?v=6.5.0" />
+    <script defer src="app.js?v=6.5.0"></script>
+    <script type="module" src="pond.js?v=6.5.0"></script>
   </head>
   <body>
     <svg style="display: none" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="download" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+      </symbol>
+      <symbol id="external" viewBox="0 0 24 24">
+        <path d="M6 18 18 6M6 6h12v12" />
+      </symbol>
       <symbol id="monitor" viewBox="0 0 24 24">
         <rect x="2" y="3" rx="2" width="20" height="14" />
         <path d="M12 17v4M8 21h8" />
@@ -75,10 +65,15 @@
           <a href="#top" class="brand"><img src="mark.svg" alt="" />Lotus</a>
           <nav>
             <a href="#top" data-fa="خانه">Overview</a
-            ><a href="#features" data-fa="قابلیت‌ها">Features</a
-            ><a href="#faq" data-fa="پرسش‌ها">FAQ</a>
+            ><a href="#features" data-fa="قابلیت‌ها">Features</a>
+            <a href="downloads/" data-fa="دانلود">Downloads</a>
+            <a href="#faq" data-fa="پرسش‌ها">FAQ</a>
           </nav>
           <div class="tools">
+            <a href="downloads/" class="mobile-download" aria-label="Downloads"
+              ><svg aria-hidden="true"><use href="#download" /></svg
+              ><span data-fa="دانلود">Downloads</span></a
+            >
             <button id="theme" type="button" aria-label="Switch to dark mode">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path
@@ -107,10 +102,15 @@
           </div>
         </header>
         <div class="wrap lead">
-          <div class="tag">
+          <a
+            class="tag"
+            href="https://github.com/ladyalcina/lotus/releases"
+            title="All releases on GitHub"
+          >
             <i></i><bdi id="releaseName">Lotus</bdi
-            ><span data-fa="چندسکویی">Multi-platform</span>
-          </div>
+            ><span data-fa="چندسکویی">Multi-platform</span
+            ><svg aria-hidden="true"><use href="#external" /></svg>
+          </a>
           <h1>
             <span data-fa="چند اتصال،">Multiple VPNs.</span><br /><em
               data-fa="یک پنجره."
@@ -406,7 +406,10 @@
       <div class="wrap footer-content">
         <a class="brand" href="#top"><img src="mark.svg" alt="" />Lotus</a>
         <a href="#features" data-fa="دموی تعاملی">Interactive demo</a>
-        <a href="#faq" data-fa="پرسش‌ها">FAQ</a>
+        <a href="downloads/" data-fa="دانلود">Downloads</a>
+        <a href="https://github.com/ladyalcina/lotus/releases"
+          >GitHub Releases <svg aria-hidden="true"><use href="#external" /></svg
+        ></a>
         <a href="#top"
           ><span data-fa="بازگشت به بالا">Back to top</span
           ><svg><use href="#arrow" /></svg

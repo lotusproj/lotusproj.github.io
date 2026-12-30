@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Downloads — Lotus</title>
+    <meta
+      name="description"
+      content="Download the latest stable Lotus desktop client for Windows or Linux, check file sizes and signatures, and browse releases on GitHub."
+    />
+    <link rel="icon" href="../mark.svg" />
+    <script src="../theme.js?v=6.5.0"></script>
+    <link rel="stylesheet" href="../style.css?v=6.5.0" />
+    <link rel="stylesheet" href="../hero.css?v=6.5.0" />
+    <link rel="stylesheet" href="downloads.css?v=6.5.0" />
+    <script defer src="../releases.js?v=6.5.0"></script>
+    <script defer src="downloads.js?v=6.5.0"></script>
+  </head>
+  <body>
+    <svg
+      style="display: none"
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <symbol id="download" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+      </symbol>
+      <symbol id="external" viewBox="0 0 24 24">
+        <path d="M6 18 18 6M6 6h12v12" />
+      </symbol>
+      <symbol id="windows" viewBox="0 0 32 32">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M2 3h13v12H2zm15 0h13v12H17zM2 17h13v12H2zm15 0h13v12H17z"
+        />
+      </symbol>
+      <symbol id="linux" viewBox="0 0 40 40">
+        <g stroke="none">
+          <path
+            fill="#142839"
+            d="M19 1c-6 0-8 5-8 11 0 7-8 10-7 19 2 7 28 8 32-1 0-7-7-12-7-17 0-8-3-12-10-12Z"
+          />
+          <path
+            fill="white"
+            d="M14 16q6-5 11 0c0 3 6 8 5 14-1 7-19 6-20 1-1-6 4-11 4-15Z"
+          />
+          <ellipse cx="16" cy="11" rx="3" ry="4" fill="white" />
+          <ellipse cx="23" cy="11" rx="3.3" ry="4" fill="white" />
+          <ellipse cx="16.8" cy="11.6" rx="1.3" ry="2" fill="#152437" />
+          <ellipse cx="22.4" cy="11.6" rx="1.4" ry="2" fill="#152437" />
+          <path
+            fill="#f3a927"
+            d="M13 15Q19 10 26 15L20 19Q18 19 13 15ZM4 29l4-3q3 0 5 6l3 4Q13 40 2 36l1-4Zm22 4q2-6 5-6l4 3 3 4q-5 5-13 4Z"
+          />
+        </g>
+      </symbol>
+    </svg>
+    <header class="wrap">
+      <a href="../" class="brand"><img src="../mark.svg" alt="" />Lotus</a>
+      <nav aria-label="Main">
+        <a href="../">Overview</a><a href="../#features">Features</a
+        ><a href="./" aria-current="page">Downloads</a><a href="../#faq">FAQ</a>
+      </nav>
+      <div class="tools">
+        <button id="theme" type="button" aria-label="Switch to dark mode">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              class="moon"
+              d="M20.7 14.2A9.1 9.1 0 0 1 9.8 3.3a9 9 0 1 0 10.9 10.9Z"
+            />
+            <g class="sun">
+              <circle cx="12" cy="12" r="4.3" />
+              <path
+                d="M12 1v2.5M12 20.5V23M1 12h2.5M20.5 12H23M4.2 4.2 6 6m12 12 1.8 1.8M4.2 19.8 6 18M18 6l1.8-1.8"
+              />
+            </g>
+          </svg>
+        </button>
+        <a
+          class="github"
+          href="https://github.com/ladyalcina/lotus/releases"
+          aria-label="GitHub Releases"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              fill="currentColor"
+              stroke="none"
+              d="M12 .7a11.5 11.5 0 0 0-3.63 22.41c.58.1.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.12-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.16c0 .31.21.67.79.55A11.5 11.5 0 0 0 12 .7Z"
+            />
+          </svg>
+          <span>GitHub Releases</span
+          ><svg aria-hidden="true"><use href="#external" /></svg>
+        </a>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="landscape" aria-labelledby="heading">
+        <h1 id="heading">Downloads</h1>
+        <div class="meta">
+          <a
+            id="version"
+            href="https://github.com/ladyalcina/lotus/releases/latest"
+            >Latest stable release</a
+          ><time id="published"></time>
+        </div>
+        <a id="notes" href="https://github.com/ladyalcina/lotus/releases/latest"
+          >Release notes <svg aria-hidden="true"><use href="#external" /></svg
+        ></a>
+      </section>
+      <section class="packages" aria-label="Desktop packages">
+        <p id="status" role="status">
+          <span>Looking for the latest release…</span>
+          <a href="https://github.com/ladyalcina/lotus/releases/latest"
+            >Download on GitHub
+            <svg aria-hidden="true"><use href="#external" /></svg
+          ></a>
+        </p>
+        <noscript
+          ><style>
+            #status span {
+              display: none;
+            }
+          </style></noscript
+        >
+        <table hidden aria-label="Lotus downloads by platform">
+          <thead>
+            <tr>
+              <th scope="col">Platform</th>
+              <th scope="col">Architecture</th>
+              <th scope="col">Package</th>
+              <th scope="col">Size</th>
+              <th scope="col"><span>Download</span></th>
+            </tr>
+          </thead>
+        </table>
+        <template id="package">
+          <tr>
+            <td class="arch"></td>
+            <td class="package"><strong></strong><span></span></td>
+            <td class="size"></td>
+            <td class="action">
+              <a
+                ><svg aria-hidden="true"><use href="#download" /></svg
+                >Download</a
+              >
+            </td>
+          </tr>
+        </template>
+      </section>
+      <div class="resources">
+        <div id="integrity" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3 3 7v5c0 5 5 8 9 10 4-2 9-5 9-10V7Z" />
+            <path d="m8 12 3 3 5-6" />
+          </svg>
+          <a id="checksums" hidden>SHA256SUMS</a
+          ><a id="key" hidden>Signing key</a>
+        </div>
+        <a href="https://github.com/ladyalcina/lotus/releases"
+          >All releases on GitHub
+          <svg aria-hidden="true"><use href="#external" /></svg
+        ></a>
+      </div>
+    </main>
+  </body>
+</html>

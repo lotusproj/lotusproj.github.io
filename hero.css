@@ -121,7 +121,7 @@
 [data-theme="dark"] #theme .sun {
   display: initial;
 }
-@media (max-width: 450px), (min-width: 901px) and (max-width: 1100px) {
+@media (max-width: 490px), (min-width: 901px) and (max-width: 1100px) {
   .hero .gallery span {
     display: none !important;
   }
@@ -183,4 +183,53 @@
 }
 [data-theme="dark"] .primary:hover {
   background: #2152c4;
+}
+
+.tag svg {
+  width: 14px;
+  height: 14px;
+}
+.tag:hover {
+  background: #fff;
+  border-color: currentColor;
+}
+[data-theme="dark"] .tag:hover {
+  background: #244979;
+}
+.mobile-download {
+  display: none;
+}
+@media (max-width: 900px) {
+  .mobile-download {
+    display: inline-flex;
+    border-radius: 25px;
+    padding: 0 15px;
+    height: 40px;
+    background: #2059dc;
+    color: white;
+    font-size: 13px;
+    font-weight: 750;
+    gap: 7px;
+  }
+  .mobile-download:hover {
+    color: white;
+    background: #174ac0;
+  }
+  .mobile-download svg {
+    width: 17px;
+  }
+}
+@media (max-width: 390px) {
+  .mobile-download span {
+    display: none;
+  }
+  .mobile-download {
+    width: 40px;
+    padding: 0;
+  }
+}
+@media (min-width: 901px) and (max-width: 1150px) {
+  .hero nav {
+    gap: 20px;
+  }
 }

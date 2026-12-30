@@ -997,69 +997,6 @@ $("#pauseBtn").onclick = () => {
 };
 reduce.onchange = () => motion(reduce.matches);
 const strings = $$("[data-fa]").map((el) => [el, el.textContent]);
-const themeButton = $("#theme");
-function themeLabel() {
-  themeButton.ariaLabel = isDark()
-    ? lang("Switch to light mode", "تغییر به حالت روشن")
-    : lang("Switch to dark mode", "تغییر به حالت تاریک");
-  const period = localPeriod();
-  const next = new Date(period.until).toLocaleTimeString(
-    fa ? "fa-IR" : "en-GB",
-    {
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: false,
-    },
-  );
-  themeButton.title =
-    themeButton.ariaLabel +
-    " · " +
-    (overrideUntil === period.until
-      ? lang("Resume automatic theme", "بازگشت به حالت خودکار")
-      : lang("Until " + next, "تا ساعت " + next));
-}
-function syncTheme() {
-  const { theme } = localPeriod();
-  if (document.documentElement.dataset.theme !== theme) {
-    document.documentElement.dataset.theme = theme;
-    shots.forEach((img) => img.removeAttribute("src"));
-    if (gallery.open) view(current);
-    window.dispatchEvent(new Event("themechange"));
-  }
-  themeLabel();
-}
-function switchTheme() {
-  const { until } = localPeriod();
-  overrideUntil = overrideUntil === until ? 0 : until;
-  try {
-    if (overrideUntil) localStorage.setItem(themeKey, String(until));
-    else localStorage.removeItem(themeKey);
-  } catch {}
-  syncTheme();
-}
-themeButton.onclick = () => {
-  if (document.startViewTransition && !window.paused && !reduce.matches)
-    document.startViewTransition(switchTheme);
-  else switchTheme();
-};
-
-// Recheck the local clock at minute boundaries and immediately after sleep,
-// timezone changes while away, or a switch in another Lotus tab.
-let themeTimer;
-function followClock() {
-  clearTimeout(themeTimer);
-  if (document.hidden) return;
-  syncTheme();
-  themeTimer = setTimeout(followClock, 60000 - (Date.now() % 60000));
-}
-window.addEventListener("storage", (event) => {
-  if (event.key !== themeKey && event.key !== null) return;
-  overrideUntil = Number(event.newValue);
-  followClock();
-});
-window.addEventListener("pageshow", followClock);
-window.addEventListener("focus", followClock);
-document.addEventListener("visibilitychange", followClock);
 function language(farsi) {
   fa = farsi;
   document.documentElement.lang = fa ? "fa" : "en";
@@ -1075,7 +1012,7 @@ function language(farsi) {
   $("#prev").ariaLabel = lang("Previous", "قبلی");
   $("#next").ariaLabel = lang("Next", "بعدی");
   setup();
-  themeLabel();
+  LotusTheme.label();
 }
 $("#lang").onclick = () => {
   language(!fa);
@@ -1090,7 +1027,10 @@ const gallery = $("#gallery"),
   shots = $$(".shots img");
 language(fa);
 let current = 0;
-followClock();
+window.addEventListener("themechange", () => {
+  shots.forEach((img) => img.removeAttribute("src"));
+  if (gallery.open) view(current);
+});
 function zoomGallery(zoomed) {
   const box = $(".shots"),
     button = $("#zoom");
@@ -1188,30 +1128,6 @@ function openTraffic() {
 window.addEventListener("hashchange", openTraffic);
 openTraffic();
 
-// Use the same public stable release feed as the Lotus desktop updater.
-const releaseFeed =
-  "https://api.github.com/repos/ladyalcina/lotus/releases/latest";
-const releaseInterval = 5 * 60 * 1000;
-let lastCheck = 0;
-async function refreshRelease() {
-  if (document.hidden || Date.now() - lastCheck < releaseInterval) return;
-  lastCheck = Date.now();
-  try {
-    const response = await fetch(releaseFeed, {
-      credentials: "omit",
-      referrerPolicy: "no-referrer",
-      signal: AbortSignal.timeout(10000),
-    });
-    if (!response.ok) return;
-    const release = await response.json();
-    if (release.draft || release.prerelease) return;
-    const match = /^v?(\d+\.\d+\.\d+)$/.exec(release.tag_name);
-    if (match) $("#releaseName").textContent = "Lotus " + match[1];
-  } catch {
-    // Keep the last confirmed label if GitHub is unreachable.
-  }
-}
-refreshRelease();
-setInterval(refreshRelease, releaseInterval);
-document.addEventListener("visibilitychange", refreshRelease);
-window.addEventListener("pageshow", refreshRelease);
+watchRelease(({ version }) => {
+  $("#releaseName").textContent = "Lotus " + version;
+});
