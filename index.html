@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lotus — Multi-connection VPN workspace</title>
+    <meta
+      name="description"
+      content="Explore the Lotus desktop VPN client. Try multiple connections, visual routing and per-connection traffic in an interactive preview."
+    />
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css?v=6.2.0" />
+    <link rel="stylesheet" href="hero.css?v=6.2.0" />
+    <script defer src="app.js?v=6.2.0"></script>
+    <script type="module" src="pond.js?v=6.2.0"></script>
+    <script type="module" src="evening.js?v=6.2.0"></script>
+  </head>
+  <body>
+    <svg style="display: none" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="monitor" viewBox="0 0 24 24">
+        <rect x="2" y="3" rx="2" width="20" height="14" />
+        <path d="M12 17v4M8 21h8" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M4 12h16m-7-7 7 7-7 7" />
+      </symbol>
+      <symbol id="play" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M6 4v16l13-8Z" />
+      </symbol>
+      <symbol id="pause" viewBox="0 0 24 24">
+        <path stroke-width="3.5" d="M8 5v14m8-14v14" />
+      </symbol>
+      <symbol id="globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <ellipse cx="12" cy="12" rx="4" ry="10" />
+        <path d="M2 12h20" />
+      </symbol>
+      <symbol id="links" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="6" rx="2" />
+        <rect x="3" y="14" width="18" height="6" rx="2" />
+        <path d="M7 7h1m-1 10h1" />
+      </symbol>
+      <symbol id="route" viewBox="0 0 24 24">
+        <circle cx="5" cy="12" r="2.5" />
+        <circle cx="19" cy="5" r="2.5" />
+        <circle cx="19" cy="19" r="2.5" />
+        <path d="M7.5 12C14 12 10 5 16 5M7 12c7 0 3 7 9 7" />
+      </symbol>
+      <symbol id="chart" viewBox="0 0 24 24">
+        <path d="M3 3v18h18M6 15l4-5 4 3 7-8" />
+      </symbol>
+    </svg>
+    <main id="top">
+      <section class="hero">
+        <canvas id="scene" aria-hidden="true"></canvas
+        ><canvas id="motion" aria-hidden="true"></canvas>
+        <header class="wrap">
+          <a href="#top" class="brand"><img src="mark.svg" alt="" />Lotus</a>
+          <nav>
+            <a href="#top" data-fa="خانه">Overview</a
+            ><a href="#features" data-fa="قابلیت‌ها">Features</a
+            ><a href="#faq" data-fa="پرسش‌ها">FAQ</a>
+          </nav>
+          <div class="tools">
+            <button id="lang" hidden>
+              <svg><use href="#globe" /></svg><span>فارسی</span>
+            </button>
+            <button
+              class="gallery"
+              aria-label="App preview"
+              aria-haspopup="dialog"
+            >
+              <svg><use href="#monitor" /></svg
+              ><span data-fa="نمای برنامه">App preview</span>
+            </button>
+          </div>
+        </header>
+        <div class="wrap lead">
+          <div class="tag">
+            <i></i><bdi>Lotus 0.36.0</bdi
+            ><span data-fa="ویندوز و لینوکس">Windows &amp; Linux</span>
+          </div>
+          <h1>
+            <span data-fa="چند اتصال،">Multiple VPNs.</span><br /><em
+              data-fa="یک پنجره."
+              >One workspace.</em
+            >
+          </h1>
+          <p
+            data-fa="با لوتوس، اتصال‌های کاری و شخصی رو هم‌زمان باز نگه دار و برای هر برنامه یا سایت مسیر جدا انتخاب کن."
+          >
+            Keep work and personal VPNs connected at the same time. Choose which
+            path each app and website takes.
+          </p>
+          <div class="actions">
+            <a href="#features" class="primary" id="tour"
+              ><svg><use href="#play" /></svg
+              ><span data-fa="پخش دمو">Play demo</span></a
+            >
+            <a href="#features" id="try"
+              ><span data-fa="خودت امتحان کن">Try it yourself</span
+              ><svg><use href="#arrow" /></svg
+            ></a>
+          </div>
+        </div>
+        <button
+          id="branch"
+          type="button"
+          aria-label="Shake the blossoms"
+          disabled
+        >
+          <canvas aria-hidden="true"></canvas>
+        </button>
+        <button id="pauseBtn" aria-label="Pause motion">
+          <svg><use href="#pause" /></svg>
+        </button>
+      </section>
+      <section
+        id="engines"
+        class="engines wrap"
+        dir="ltr"
+        aria-label="Connection engines"
+      >
+        <div data-fa="موتورهای اتصال">Connection engines</div>
+        <span
+          ><img
+            src="engines/xray.svg"
+            alt=""
+            width="36"
+            height="36"
+          />Xray</span
+        >
+        <span
+          ><img
+            src="engines/sing-box.svg"
+            alt=""
+            width="36"
+            height="36"
+          />sing-box</span
+        >
+        <span
+          ><img
+            src="engines/wireguard.svg"
+            alt=""
+            width="36"
+            height="36"
+          />WireGuard</span
+        >
+        <span
+          ><img
+            src="engines/openvpn.svg"
+            alt=""
+            width="36"
+            height="36"
+          />OpenVPN</span
+        >
+      </section>
+      <section id="features">
+        <svg class="flight" aria-hidden="true" viewBox="0 0 310 160">
+          <path
+            d="M-10 110C35 143 159 131 166 75C170 42 117 44 124 76C131 110 201 95 240 61"
+            stroke-dasharray="4 7"
+            stroke="#90b5ee"
+          />
+          <g class="plane" stroke="none">
+            <path d="M222 51 300 18 261 78 250 57Z" fill="#709ef5" />
+            <path d="M222 51 300 18 244 55Z" fill="#a8ccff" />
+            <path d="M244 55 245 75 300 18Z" fill="#2f61bf" />
+            <path d="M245 75 251 58 300 18 263 64Z" fill="#5687e6" />
+            <path d="M251 58 300 18 271 80Z" fill="#4376dd" />
+          </g>
+        </svg>
+        <svg class="sky-trail" aria-hidden="true" viewBox="0 0 290 150">
+          <path
+            d="M304 6C200 12 231 127 132 108C77 97 91 23 141 56C178 81 140 134 34 113"
+            stroke="#a1bff2"
+            stroke-dasharray="4 7"
+          />
+          <circle cx="35" cy="113" r="13" fill="#d0e4ff" stroke="none" />
+          <circle
+            cx="35"
+            cy="113"
+            r="6.5"
+            fill="#4279ea"
+            stroke="white"
+            stroke-width="3"
+          />
+        </svg>
+        <div class="wrap">
+          <div class="demo-intro">
+            <div class="overline" data-fa="دموی تعاملی">Interactive demo</div>
+            <h2>
+              <span data-fa="ببین ترافیکت ">See where your </span
+              ><em data-fa="از کجا می‌گذره.">traffic goes.</em>
+            </h2>
+          </div>
+          <div class="demo">
+            <div class="steps"></div>
+            <div class="stage">
+              <div class="titlebar" dir="ltr">
+                <img src="mark.svg" alt="" />Lotus <span id="viewName"></span
+                ><small data-fa="دادهٔ نمونه">Sample data</small>
+              </div>
+              <div id="screen"></div>
+              <div class="progress" aria-hidden="true"><div></div></div>
+              <svg id="pointer" aria-hidden="true" viewBox="0 0 32 32">
+                <path
+                  d="M4 3 26 17 16 19 11 28Z"
+                  fill="#172f54"
+                  stroke="#fff"
+                  stroke-width="2"
+                />
+              </svg>
+            </div>
+          </div>
+          <div class="under">
+            <div class="player">
+              <button id="auto"></button>
+              <button id="reset" title="Reset demo" aria-label="Reset demo">
+                <svg viewBox="0 0 24 24">
+                  <path d="M4 10a8.3 8.3 0 1 1 1 7M4 4v6h6" />
+                </svg>
+              </button>
+            </div>
+            <span id="guide" aria-live="polite"></span
+            ><span
+              class="privacy"
+              data-fa="این دمو تنظیمات شبکهٔ شما رو تغییر نمی‌ده."
+              >This demo leaves your network settings untouched.</span
+            >
+          </div>
+        </div>
+      </section>
+      <section id="faq" class="wrap">
+        <div class="faq-intro">
+          <div class="overline" data-fa="راهنمای لوتوس">Lotus help</div>
+          <h2 data-fa="پرسش‌های رایج">Common questions</h2>
+          <svg
+            class="crane-art"
+            viewBox="0 0 360 224"
+            aria-hidden="true"
+            fill="none"
+            stroke="none"
+          >
+            <defs>
+              <linearGradient id="wing" x2="0.9" y2="1">
+                <stop stop-color="#b3d5ff" />
+                <stop offset="1" stop-color="#477fe4" />
+              </linearGradient>
+              <linearGradient id="fold" x2="0.3" y2="1">
+                <stop stop-color="#508bff" />
+                <stop offset="1" stop-color="#1944a9" />
+              </linearGradient>
+            </defs>
+            <g stroke="#c6defc" stroke-width="1.5">
+              <ellipse cx="153" cy="188" rx="125" ry="19" />
+              <ellipse cx="153" cy="188" rx="91" ry="12" />
+              <ellipse
+                cx="153"
+                cy="188"
+                rx="61"
+                ry="6"
+                fill="#e1eeff"
+                stroke="none"
+              />
+            </g>
+            <g class="crane">
+              <path d="M140 123 220 21 198 127Z" fill="#a3cafa" />
+              <path d="M175 126 220 21 197 130Z" fill="#5b90ec" />
+              <path d="M138 138 10 95 111 149Z" fill="#497fe0" />
+              <path d="M10 95 111 149 94 130Z" fill="#b7d6fd" />
+              <path d="M147 146 253 69 271 68 200 147Z" fill="#6299ed" />
+              <path d="M271 68 311 101 265 87Z" fill="#1e50b9" />
+              <path d="M253 69 271 68 265 87 198 148Z" fill="#3970d5" />
+              <path
+                d="M99 143 142 102 201 128 177 164 133 165Z"
+                fill="url(#fold)"
+              />
+              <path d="M32 13 201 128 139 143Z" fill="url(#wing)" />
+              <path d="M32 13 139 143 112 139Z" fill="#376bd1" />
+              <path d="M32 13 164 123 139 143Z" fill="#84b9ff" />
+              <path d="M139 143 201 128 177 164Z" fill="#265acc" />
+            </g>
+            <g fill="#f3a5bf">
+              <path d="M242 177q14 -13 24 -6q-8 9 -24 6" />
+              <path d="M66 189q12 -10 19 -4q-5 8 -19 4" />
+              <path d="M191 207q10 -10 20 -4q-6 7 -20 4" />
+              <path class="drift" d="M290 138q0 -13 16 -21q3 15 -16 21" />
+              <path class="drift" d="M159 58q-14 -1 -17 -16q14 1 17 16" />
+            </g>
+          </svg>
+        </div>
+        <div>
+          <details>
+            <summary>
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M12 3 3 7v5c0 5 5 8 9 10 4-2 9-5 9-10V7Z" />
+                <path d="m8 12 3 3 5-6" /></svg
+              ><span data-fa="لوتوس خودش سرویس VPN ارائه می‌ده؟"
+                >Does Lotus provide VPN servers?</span
+              >
+            </summary>
+            <p
+              data-fa="لوتوس برنامه‌ای برای مدیریت اتصال‌هاست. پروفایل یا اشتراک سرویس‌دهندهٔ خودت رو وارد کن و مسیرها رو تنظیم کن."
+            >
+              Lotus is a desktop client. Bring your own profiles or subscription
+              links, then use Lotus to manage the connections and routing rules.
+            </p>
+          </details>
+          <details>
+            <summary>
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <use href="#monitor" /></svg
+              ><span data-fa="لوتوس روی کدوم سیستم‌عامل‌ها اجرا می‌شه؟"
+                >Which platforms does Lotus support?</span
+              >
+            </summary>
+            <p
+              data-fa="نسخهٔ ۰٫۳۶٫۰ برای ویندوز و لینوکس ۶۴ بیتی (x86-64) ساخته شده. در ویندوز فایل نصب EXE و در لینوکس بسته‌های DEB و RPM پشتیبانی می‌شن."
+            >
+              Lotus 0.36.0 runs on x86-64 Windows and Linux. It uses an EXE
+              installer on Windows and DEB or RPM packages on Linux.
+            </p>
+          </details>
+          <details>
+            <summary>
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M12 2v10M6 5a9 9 0 1 0 12 0" /></svg
+              ><span data-fa="آیا Kill Switch در ویندوز فعاله؟"
+                >Can I use Kill Switch on Windows?</span
+              >
+            </summary>
+            <p
+              data-fa="در محیط چنداتصالی ویندوز نسخهٔ ۰٫۳۶٫۰، Kill Switch جلوی ترافیک بیرون از لوتوس رو نمی‌گیره. اگر به این قابلیت نیاز داری روی نسخهٔ ۰٫۳۵٫۵۷ بمون."
+            >
+              Windows Multi in 0.36.0 does not enforce Kill Switch. If you rely
+              on it, stay on 0.35.57. With Kill Switch off, traffic can leave
+              your device outside Lotus.
+            </p>
+          </details>
+          <details>
+            <summary>
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <use href="#route" /></svg
+              ><span data-fa="اگر دو قانون روی یک سایت منطبق باشن چی می‌شه؟"
+                >What if two rules match the same site?</span
+              >
+            </summary>
+            <p
+              data-fa="لوتوس قانون‌ها رو از بالا به پایین بررسی می‌کنه. اولین قانون منطبق، مسیر رو مشخص می‌کنه. بقیهٔ ترافیک از مسیر پیش‌فرض می‌گذره."
+            >
+              Lotus checks rules in order. The first match decides the route.
+              Traffic that matches no rule uses the default route.
+            </p>
+          </details>
+          <details>
+            <summary>
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <use href="#chart" /></svg
+              ><span data-fa="اعداد نمودار مربوط به دستگاه منه؟"
+                >Is the chart reading my traffic?</span
+              >
+            </summary>
+            <p
+              data-fa="خیر. اعداد این صفحه ساختگی هستن. در خود لوتوس می‌تونی مصرف هر اتصال و مجموع ترافیک رو ببینی."
+            >
+              No. The chart here uses simulated traffic. In Lotus, you can
+              compare individual connections or view their combined usage.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section id="workspace" aria-labelledby="inside-title">
+        <canvas id="nightSky" aria-hidden="true"></canvas>
+        <canvas id="lights" aria-hidden="true"></canvas>
+        <div class="wrap exhibit">
+          <div class="look">
+            <div class="overline" data-fa="نسخهٔ دسکتاپ">Desktop preview</div>
+            <h2 id="inside-title" data-fa="داخل لوتوس">Inside Lotus.</h2>
+            <div class="view-tabs">
+              <button>
+                <svg viewBox="0 0 24 24">
+                  <path d="m3 10 9-7 9 7v10h-6v-7H9v7H3Z" /></svg
+                ><span data-fa="خانه">Home</span>
+              </button>
+              <button>
+                <svg><use href="#route" /></svg
+                ><span data-fa="نقشهٔ مسیر">Routing map</span>
+              </button>
+              <button>
+                <svg viewBox="0 0 24 24">
+                  <path d="M3 6h17m-4-4 4 4-4 4M3 17h17m-4-4 4 4-4 4" /></svg
+                ><span data-fa="جریان">Flow</span>
+              </button>
+              <button>
+                <svg><use href="#chart" /></svg
+                ><span data-fa="ترافیک">Traffic</span>
+              </button>
+            </div>
+            <p id="caption" aria-live="polite"></p>
+          </div>
+          <div class="showcase">
+            <button id="browse" aria-haspopup="dialog">
+              <img
+                id="still"
+                width="1280"
+                height="800"
+                loading="lazy"
+                src="views/home.webp"
+                alt=""
+              />
+              <span class="enlarge"
+                ><svg viewBox="0 0 24 24">
+                  <path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5" /></svg
+                ><span data-fa="بزرگ‌نمایی">Enlarge</span></span
+              >
+            </button>
+          </div>
+        </div>
+        <button id="nightPause" aria-label="Pause motion">
+          <svg><use href="#pause" /></svg>
+        </button>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap footer-content">
+        <a class="brand" href="#top"><img src="mark.svg" alt="" />Lotus</a>
+        <a href="#features" data-fa="دموی تعاملی">Interactive demo</a>
+        <a href="#faq" data-fa="پرسش‌ها">FAQ</a>
+        <a href="#top"
+          ><span data-fa="بازگشت به بالا">Back to top</span
+          ><svg><use href="#arrow" /></svg
+        ></a>
+      </div>
+    </footer>
+    <dialog id="gallery" aria-labelledby="galleryTitle">
+      <div class="galleryHeader">
+        <div class="gallery-brand">
+          <img src="mark.svg" alt="" width="31" /><strong
+            id="galleryTitle"
+            dir="ltr"
+          ></strong>
+        </div>
+        <div class="gallery-tools">
+          <button id="zoom" aria-label="Zoom in" aria-pressed="false">
+            <svg viewBox="0 0 24 24">
+              <circle cx="10" cy="10" r="7" />
+              <path d="M15 15 21 21M7 10h6" />
+              <path class="plus" d="M10 7v6" />
+            </svg></button
+          ><button id="close" aria-label="Close">×</button>
+        </div>
+      </div>
+      <div class="shots">
+        <img
+          src="views/home.webp"
+          width="1280"
+          height="800"
+          loading="lazy"
+          alt="Lotus home"
+          hidden
+        /><img
+          src="views/routing.webp"
+          width="1280"
+          height="800"
+          loading="lazy"
+          alt="Lotus routing"
+          hidden
+        /><img
+          src="views/flow.webp"
+          width="1280"
+          height="800"
+          loading="lazy"
+          alt="Lotus flow"
+          hidden
+        /><img
+          src="views/traffic-chart.webp"
+          width="1280"
+          height="800"
+          loading="lazy"
+          alt="Lotus traffic-chart"
+          hidden
+        />
+      </div>
+      <div class="galleryFooter" dir="ltr">
+        <div class="gallery-tabs"></div>
+        <button id="prev" aria-label="Previous">←</button
+        ><span id="number" aria-live="polite"></span
+        ><button id="next" aria-label="Next">→</button>
+      </div>
+    </dialog>
+  </body>
+</html>

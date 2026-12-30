@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="148 90 728 820">
+  <defs>
+    <linearGradient id="top25" gradientUnits="userSpaceOnUse" x1="330" y1="320" x2="700" y2="490">
+      <stop offset="0" stop-color="#445863"/>
+      <stop offset="1" stop-color="#394C57"/>
+    </linearGradient>
+    <linearGradient id="left25" gradientUnits="userSpaceOnUse" x1="269.5" y1="480" x2="512" y2="720">
+      <stop offset="0" stop-color="#26323A"/>
+      <stop offset="1" stop-color="#1F2A31"/>
+    </linearGradient>
+    <linearGradient id="right25" gradientUnits="userSpaceOnUse" x1="512" y1="650" x2="754.5" y2="500">
+      <stop offset="0" stop-color="#30404A"/>
+      <stop offset="1" stop-color="#374854"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(-225.28 -273.28) scale(1.44)">
+<!-- deep cardboard faces -->
+  <path d="M512 262 754.5 402 512 542 269.5 402Z" fill="url(#top25)"/>
+  <path d="M269.5 402 512 542 512 812 269.5 672Z" fill="url(#left25)"/>
+  <path d="M512 542 754.5 402 754.5 672 512 812Z" fill="url(#right25)"/>
+
+  <!-- lid flap seam: two lid halves, paper-edge catchlight -->
+  <path d="M390.75 472 633.25 332" stroke="#141E24" stroke-width="4" fill="none" opacity="0.9"/>
+  <path d="M390.75 472 633.25 332" stroke="#6E8794" stroke-width="2" fill="none" opacity="0.7" transform="translate(0 -3)"/>
+
+  <!-- paper-edge highlights on the top edges -->
+  <path d="M512 262 754.5 402" stroke="#66808D" stroke-width="2.5" fill="none"/>
+  <path d="M512 262 269.5 402" stroke="#5A737F" stroke-width="2.5" fill="none"/>
+  <path d="M269.5 402 512 542 754.5 402" stroke="#4E6773" stroke-width="2" fill="none" opacity="0.9"/>
+  <path d="M512 542 512 812" stroke="#445963" stroke-width="2" fill="none" opacity="0.9"/>
+
+  <!-- original two-tone tape, aligned tails -->
+  <path d="M356.8 351.6 390.75 332 633.25 472 599.3 491.6Z" fill="#99AAB5"/>
+  <path d="M390.75 332 424.7 312.4 667.2 452.4 633.25 472Z" fill="#E1E8ED"/>
+  <path d="M599.3 491.6 633.25 472 633.25 592 599.3 611.6Z" fill="#8296A1"/>
+  <path d="M633.25 472 667.2 452.4 667.2 572.4 633.25 592Z" fill="#CCD6DD"/>
+  </g>
+</svg>
