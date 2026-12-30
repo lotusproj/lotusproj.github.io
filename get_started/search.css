@@ -1,0 +1,94 @@
+html:has(#docs-finder[open], #zoomView[open]) {
+  overflow: hidden;
+}
+#docs-finder,
+#zoomView {
+  border: 1px solid var(--edge);
+  background: white;
+  color: var(--ink);
+  border-radius: 20px;
+  box-shadow: 0 20px 120px #07193444;
+  padding: 0;
+}
+[data-theme="dark"] :is(#docs-finder, #zoomView) {
+  background: #0e2646;
+}
+#docs-finder::backdrop,
+#zoomView::backdrop {
+  background: #031737ac;
+  backdrop-filter: blur(5px);
+}
+#docs-finder {
+  width: min(92vw, 640px);
+  margin: 9dvh auto auto;
+  max-height: 82dvh;
+  font-size: 15px;
+}
+#docs-finder form {
+  display: flex;
+  padding: 14px 18px;
+  gap: 14px;
+  border-bottom: 1px solid var(--edge);
+}
+#docs-finder input {
+  flex: 1;
+  min-width: 0;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  border: 0;
+  background: transparent;
+  height: 36px;
+  outline: none;
+}
+#docs-finder input::placeholder {
+  color: var(--muted);
+}
+#docs-finder button {
+  background: var(--soft);
+  border-radius: 9px;
+  padding: 4px 12px;
+  font-size: 13px;
+  font-weight: 700;
+}
+#docs-finder [role="status"] {
+  padding: 12px 20px 5px;
+  color: var(--muted);
+  font-size: 13px;
+}
+#docs-finder .matches {
+  overflow: auto;
+  max-height: calc(80dvh - 120px);
+  padding: 6px 10px 12px;
+}
+#docs-finder a {
+  display: block;
+  text-align: left;
+  border-radius: 12px;
+  padding: 11px 14px;
+  outline-offset: -2px;
+}
+#docs-finder a:is(:hover, :focus-visible) {
+  background: var(--soft);
+  color: var(--blue);
+}
+#docs-finder span {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+[data-doc-search][hidden] {
+  display: none;
+}
+.resources [data-doc-search] {
+  color: var(--link);
+  font-size: 14px;
+  font-weight: 700;
+}
+.faq-intro [data-doc-search] {
+  color: var(--blue);
+  font-size: 15px;
+  font-weight: 750;
+  margin-top: 12px;
+}

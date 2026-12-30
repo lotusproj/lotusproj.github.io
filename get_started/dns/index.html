@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>DNS &amp; privacy · Lotus Docs</title>
+    <meta
+      name="description"
+      content="Lotus can use different resolvers to find VPN servers, look up domains through a VPN and resolve names on Device internet."
+    />
+    <link rel="canonical" href="https://lotusproj.github.io/get_started/dns/" />
+    <link rel="icon" href="/mark.svg" />
+    <script src="/theme.js?v=6.5.0"></script>
+    <link rel="stylesheet" href="/style.css?v=6.5.0" />
+    <link rel="stylesheet" href="/hero.css?v=6.6.0" />
+    <link rel="stylesheet" href="/downloads/downloads.css?v=6.5.0" />
+    <link rel="stylesheet" href="/get_started/guide.css?v=6.7.0" />
+    <script defer src="/releases.js?v=6.5.0"></script>
+    <script defer src="/get_started/guide.js?v=6.7.0"></script>
+    <noscript
+      ><style>
+        section.walk .frame[hidden] {
+          display: block !important;
+        }
+        aside {
+          position: static;
+          max-height: none;
+        }
+      </style></noscript
+    >
+    <link rel="stylesheet" href="/get_started/search.css?v=6.7.0" />
+    <script defer src="/get_started/search.js?v=6.7.0"></script>
+  </head>
+  <body class="guide-page">
+    <a class="skip" href="#article">Skip to guide</a>
+    <svg
+      style="display: none"
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <symbol id="download" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+      </symbol>
+      <symbol id="external" viewBox="0 0 24 24">
+        <path d="M6 18 18 6M6 6h12v12" />
+      </symbol>
+      <symbol id="windows" viewBox="0 0 32 32">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M2 3h13v12H2zm15 0h13v12H17zM2 17h13v12H2zm15 0h13v12H17z"
+        />
+      </symbol>
+      <symbol id="linux" viewBox="0 0 40 40">
+        <g stroke="none">
+          <path
+            fill="#142839"
+            d="M19 1c-6 0-8 5-8 11 0 7-8 10-7 19 2 7 28 8 32-1 0-7-7-12-7-17 0-8-3-12-10-12Z"
+          />
+          <path
+            fill="white"
+            d="M14 16q6-5 11 0c0 3 6 8 5 14-1 7-19 6-20 1-1-6 4-11 4-15Z"
+          />
+          <ellipse cx="16" cy="11" rx="3" ry="4" fill="white" />
+          <ellipse cx="23" cy="11" rx="3.3" ry="4" fill="white" />
+          <ellipse cx="16.8" cy="11.6" rx="1.3" ry="2" fill="#152437" />
+          <ellipse cx="22.4" cy="11.6" rx="1.4" ry="2" fill="#152437" />
+          <path
+            fill="#f3a927"
+            d="M13 15Q19 10 26 15L20 19Q18 19 13 15ZM4 29l4-3q3 0 5 6l3 4Q13 40 2 36l1-4Zm22 4q2-6 5-6l4 3 3 4q-5 5-13 4Z"
+          />
+        </g>
+      </symbol>
+    </svg>
+    <header class="wrap">
+      <a href="/" class="brand"><img src="/mark.svg" alt="" />Lotus</a>
+      <nav aria-label="Main">
+        <a href="/">Overview</a><a href="/#features">Features</a
+        ><a href="/get_started/" aria-current="page">Get Started</a
+        ><a href="/downloads/">Downloads</a><a href="/#faq">FAQ</a>
+      </nav>
+      <div class="tools">
+        <a
+          href="/downloads/"
+          class="mobile-guide"
+          aria-label="Downloads"
+          title="Downloads"
+          ><svg aria-hidden="true"><use href="#download" /></svg
+        ></a>
+        <button id="theme" type="button" aria-label="Switch to dark mode">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              class="moon"
+              d="M20.7 14.2A9.1 9.1 0 0 1 9.8 3.3a9 9 0 1 0 10.9 10.9Z"
+            />
+            <g class="sun">
+              <circle cx="12" cy="12" r="4.3" />
+              <path
+                d="M12 1v2.5M12 20.5V23M1 12h2.5M20.5 12H23M4.2 4.2 6 6m12 12 1.8 1.8M4.2 19.8 6 18M18 6l1.8-1.8"
+              />
+            </g>
+          </svg>
+        </button>
+        <a
+          class="github"
+          href="https://github.com/ladyalcina/lotus/releases"
+          aria-label="GitHub Releases"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              fill="currentColor"
+              stroke="none"
+              d="M12 .7a11.5 11.5 0 0 0-3.63 22.41c.58.1.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.12-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.16c0 .31.21.67.79.55A11.5 11.5 0 0 0 12 .7Z"
+            />
+          </svg>
+          <span>GitHub Releases</span
+          ><svg aria-hidden="true"><use href="#external" /></svg>
+        </a>
+      </div>
+    </header>
+    <main class="wrap guide-layout">
+      <aside aria-label="Guide navigation">
+        <button
+          id="contents"
+          type="button"
+          aria-expanded="false"
+          aria-controls="topics"
+          hidden
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 5h16M4 12h16M4 19h16" /></svg
+          ><span>Browse guides</span
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+        <div id="topics">
+          <button
+            type="button"
+            class="search"
+            data-doc-search
+            hidden
+            aria-keyshortcuts="Control+k Meta+k"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10" cy="10" r="7" />
+              <path d="m15 15 6 6" /></svg
+            >Search docs <kbd>Ctrl K</kbd>
+          </button>
+          <div id="links">
+            <div class="group">
+              <h2>Get Started</h2>
+              <a href="/get_started/">Overview</a
+              ><a href="/get_started/installation/">Installation</a
+              ><a href="/get_started/quick-start/">Quick start</a>
+            </div>
+            <div class="group">
+              <h2>Guides</h2>
+              <a href="/get_started/profiles/">Profiles &amp; subscriptions</a
+              ><a href="/get_started/multi-connection/">Multi-connection</a
+              ><a href="/get_started/engines/">Connection engines</a
+              ><a href="/get_started/modes/">Connection modes</a
+              ><a href="/get_started/routing/">Routing map</a
+              ><a href="/get_started/flow/">Flow editor</a
+              ><a href="/get_started/dns/" aria-current="page"
+                >DNS &amp; privacy</a
+              ><a href="/get_started/kill-switch/">Kill Switch</a
+              ><a href="/get_started/traffic/">Traffic monitoring</a>
+            </div>
+            <div class="group">
+              <h2>Advanced</h2>
+              <a href="/get_started/application-routing/">Application routing</a
+              ><a href="/get_started/recovery/">Failover &amp; recovery</a
+              ><a href="/get_started/backup-restore/">Backup &amp; restore</a>
+            </div>
+            <div class="group">
+              <h2>Help</h2>
+              <a href="/get_started/troubleshooting/">Troubleshooting</a
+              ><a href="/get_started/faq/">FAQ</a
+              ><a href="/get_started/report-a-bug/">Report a bug</a>
+            </div>
+          </div>
+        </div>
+      </aside>
+      <article id="article" tabindex="-1">
+        <div class="crumb">
+          <a href="/get_started/">Docs</a><span>/</span>Guides<a
+            id="version"
+            href="https://github.com/ladyalcina/lotus/releases/latest"
+            >Latest stable release</a
+          >
+        </div>
+        <h1>DNS &amp; privacy</h1>
+        <p class="intro">
+          Lotus can use different resolvers to find VPN servers, look up domains
+          through a VPN and resolve names on Device internet.
+        </p>
+        <section class="walk" aria-label="Illustrated walkthrough">
+          <div class="walk-head">
+            <h2>Walkthrough</h2>
+            <div class="walk-buttons" hidden>
+              <button type="button" class="before" aria-label="Previous step">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20 12H4m7-7-7 7 7 7" />
+                </svg></button
+              ><button type="button" class="play" aria-label="Play walkthrough">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path class="start" d="M7 4v16l12-8Z" />
+                  <path class="pause" d="M8 5v14M16 5v14" />
+                </svg></button
+              ><button type="button" class="after" aria-label="Next step">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 12h16m-7-7 7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="slides">
+            <div class="frame">
+              <a
+                href="/get_started/images/resolvers.webp"
+                class="shot"
+                aria-label="Enlarge step 1"
+                style="--x: 24%; --y: 40%"
+              >
+                <img
+                  src="/get_started/images/resolvers.webp"
+                  width="1280"
+                  height="800"
+                  alt="Bootstrap DNS resolves VPN server names before a tunnel is available."
+                  decoding="async"
+                  loading="lazy" />
+                <i class="pointer" aria-hidden="true"></i
+                ><span class="expand"
+                  ><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"
+                    /></svg></span
+              ></a>
+              <p>
+                <b>1 / 3</b>Bootstrap DNS resolves VPN server names before a
+                tunnel is available.
+              </p>
+            </div>
+            <div class="frame" hidden>
+              <a
+                href="/get_started/images/resolvers.webp"
+                class="shot"
+                aria-label="Enlarge step 2"
+                style="--x: 24%; --y: 54%"
+              >
+                <img
+                  src="/get_started/images/resolvers.webp"
+                  width="1280"
+                  height="800"
+                  alt="VPN DNS controls name lookups through the selected connection."
+                  decoding="async"
+                  loading="lazy" />
+                <i class="pointer" aria-hidden="true"></i
+                ><span class="expand"
+                  ><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"
+                    /></svg></span
+              ></a>
+              <p>
+                <b>2 / 3</b>VPN DNS controls name lookups through the selected
+                connection.
+              </p>
+            </div>
+            <div class="frame" hidden>
+              <a
+                href="/get_started/images/resolvers.webp"
+                class="shot"
+                aria-label="Enlarge step 3"
+                style="--x: 24%; --y: 69%"
+              >
+                <img
+                  src="/get_started/images/resolvers.webp"
+                  width="1280"
+                  height="800"
+                  alt="Direct DNS applies to Device internet. Save and reconnect after changes."
+                  decoding="async"
+                  loading="lazy" />
+                <i class="pointer" aria-hidden="true"></i
+                ><span class="expand"
+                  ><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"
+                    /></svg></span
+              ></a>
+              <p>
+                <b>3 / 3</b>Direct DNS applies to Device internet. Save and
+                reconnect after changes.
+              </p>
+            </div>
+          </div>
+        </section>
+        <h2>Review Settings → DNS</h2>
+        <dl>
+          <div>
+            <dt>Bootstrap DNS</dt>
+            <dd>
+              Since 0.36.4, Quick Test and TUN use System DNS by default for
+              server names. The network resolver can see those names. A server
+              IP address skips the name lookup.
+            </dd>
+          </div>
+          <div>
+            <dt>VPN DNS</dt>
+            <dd>
+              In System TUN, Automatic uses DNS addresses supplied by the
+              OpenVPN or WireGuard server. When supplied, Lotus stays on that
+              list even if those servers fail. With none supplied, it tries
+              Google and then Quad9 over HTTPS through the selected VPN.
+            </dd>
+          </div>
+          <div>
+            <dt>Direct DNS</dt>
+            <dd>
+              Device internet defaults to the network DNS captured before TUN
+              starts. Queries on that path can be visible to the network
+              resolver.
+            </dd>
+          </div>
+        </dl>
+        <h2>Keep private lookups on a company resolver</h2>
+        <p>
+          Edit the work connection and choose <strong>Server DNS</strong> under
+          VPN DNS. This requires an OpenVPN or WireGuard server that supplies
+          DNS addresses. If it supplies none, lookups fail without a public
+          fallback. Route the private domain to that connection too.
+        </p>
+        <div class="note">
+          <strong>Existing settings are preserved</strong>
+          <p>
+            Check individual connection overrides. Save your changes and
+            reconnect to apply them. See the
+            <a href="https://github.com/ladyalcina/lotus/releases/tag/v0.36.4"
+              >0.36.4 DNS release notes</a
+            >.
+          </p>
+        </div>
+        <p class="edition">
+          Guide checked against
+          <a href="https://github.com/ladyalcina/lotus/releases/tag/v0.36.5"
+            >Lotus 0.36.5</a
+          >. Screenshots use sample data and may differ by version.
+        </p>
+        <div class="pager">
+          <a rel="prev" href="/get_started/flow/"
+            ><small>Previous</small
+            ><strong
+              ><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 12H4m7-7-7 7 7 7" /></svg
+              >Flow editor</strong
+            ></a
+          ><a rel="next" href="/get_started/kill-switch/"
+            ><small>Next</small
+            ><strong
+              >Kill Switch<svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 12h16m-7-7 7 7-7 7" /></svg></strong
+          ></a>
+        </div>
+      </article>
+    </main>
+    <dialog id="zoomView" aria-label="Enlarged screenshot">
+      <div>
+        <button type="button" aria-label="Close screenshot" autofocus>×</button>
+      </div>
+      <div class="zoom-scroll"><img alt="" /></div>
+    </dialog>
+  </body>
+</html>
