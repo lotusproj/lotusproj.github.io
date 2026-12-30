@@ -121,7 +121,7 @@
 [data-theme="dark"] #theme .sun {
   display: initial;
 }
-@media (max-width: 490px), (min-width: 901px) and (max-width: 1100px) {
+@media (max-width: 550px), (min-width: 901px) and (max-width: 1190px) {
   .hero .gallery span {
     display: none !important;
   }
@@ -219,7 +219,35 @@
     width: 17px;
   }
 }
-@media (max-width: 390px) {
+.mobile-guide {
+  display: none;
+}
+@media (max-width: 900px) {
+  .mobile-guide {
+    display: inline-flex;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: var(--blue);
+    background: #ffffff80;
+    border: 1px solid #c9def6;
+  }
+  .mobile-guide svg {
+    width: 18px;
+  }
+  .mobile-guide:hover {
+    background: white;
+  }
+  [data-theme="dark"] .mobile-guide {
+    background: #203d68b8;
+    color: #e6f3ff;
+    border-color: #b6d5ff47;
+  }
+  [data-theme="dark"] .mobile-guide:hover {
+    background: #355887;
+  }
+}
+@media (max-width: 440px) {
   .mobile-download span {
     display: none;
   }
@@ -227,9 +255,39 @@
     width: 40px;
     padding: 0;
   }
+  header.wrap .github span {
+    display: none;
+  }
+  header.wrap .github {
+    width: 40px;
+    padding: 0;
+  }
 }
-@media (min-width: 901px) and (max-width: 1150px) {
-  .hero nav {
-    gap: 20px;
+@media (max-width: 350px) {
+  .hero .tools {
+    gap: 4px;
+  }
+  .hero .tools :is(.mobile-download, .mobile-guide, #theme, .gallery) {
+    width: 36px;
+    height: 36px;
+  }
+}
+@media (min-width: 901px) and (max-width: 1250px) {
+  header nav a {
+    white-space: nowrap;
+    font-size: 14px;
+  }
+  header.wrap nav {
+    gap: 18px;
+  }
+}
+@media (min-width: 901px) and (max-width: 1190px) {
+  header.wrap .github span,
+  header.wrap .github svg:last-child {
+    display: none;
+  }
+  header.wrap .github {
+    width: 40px;
+    padding: 0;
   }
 }

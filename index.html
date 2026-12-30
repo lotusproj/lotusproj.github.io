@@ -12,7 +12,7 @@
     <script defer src="releases.js?v=6.5.0"></script>
     <link rel="icon" href="mark.svg" />
     <link rel="stylesheet" href="style.css?v=6.5.0" />
-    <link rel="stylesheet" href="hero.css?v=6.5.0" />
+    <link rel="stylesheet" href="hero.css?v=6.6.0" />
     <script defer src="app.js?v=6.5.0"></script>
     <script type="module" src="pond.js?v=6.5.0"></script>
   </head>
@@ -66,10 +66,21 @@
           <nav>
             <a href="#top" data-fa="خانه">Overview</a
             ><a href="#features" data-fa="قابلیت‌ها">Features</a>
+            <a href="get_started/" data-fa="شروع کار">Get Started</a>
             <a href="downloads/" data-fa="دانلود">Downloads</a>
             <a href="#faq" data-fa="پرسش‌ها">FAQ</a>
           </nav>
           <div class="tools">
+            <a
+              href="get_started/"
+              class="mobile-guide"
+              title="Get Started"
+              aria-label="Get Started"
+              ><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"
+                /></svg
+            ></a>
             <a href="downloads/" class="mobile-download" aria-label="Downloads"
               ><svg aria-hidden="true"><use href="#download" /></svg
               ><span data-fa="دانلود">Downloads</span></a
@@ -362,11 +373,12 @@
               >
             </summary>
             <p
-              data-fa="در محیط چنداتصالی ویندوز نسخهٔ ۰٫۳۶٫۰، Kill Switch جلوی ترافیک بیرون از لوتوس رو نمی‌گیره. اگر به این قابلیت نیاز داری روی نسخهٔ ۰٫۳۵٫۵۷ بمون."
+              data-fa="از نسخهٔ ۰٫۳۶٫۱، در ویندوز می‌تونی Kill Switch رو در حالت System TUN فعال کنی. اول همهٔ اتصال‌ها رو متوقف کن و Windows DNS رو خاموش کن. با قطع عمدی آخرین اتصال، محافظت متوقف می‌شه."
             >
-              Windows Multi in 0.36.0 does not enforce Kill Switch. If you rely
-              on it, stay on 0.35.57. With Kill Switch off, traffic can leave
-              your device outside Lotus.
+              Yes. Since 0.36.1, Windows Multi supports strict Kill Switch in
+              System TUN. Stop all connections and turn off Windows DNS before
+              enabling it. Protection ends when you intentionally disconnect the
+              last VPN.
             </p>
           </details>
           <details>
@@ -406,6 +418,7 @@
       <div class="wrap footer-content">
         <a class="brand" href="#top"><img src="mark.svg" alt="" />Lotus</a>
         <a href="#features" data-fa="دموی تعاملی">Interactive demo</a>
+        <a href="get_started/" data-fa="شروع کار">Get Started</a>
         <a href="downloads/" data-fa="دانلود">Downloads</a>
         <a href="https://github.com/ladyalcina/lotus/releases"
           >GitHub Releases <svg aria-hidden="true"><use href="#external" /></svg

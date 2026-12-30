@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Get Started — Lotus</title>
+    <meta
+      name="description"
+      content="Install Lotus on Windows or Linux, import a profile, connect and check which route each app or website uses."
+    />
+    <link rel="icon" href="../mark.svg" />
+    <script src="../theme.js?v=6.5.0"></script>
+    <link rel="stylesheet" href="../style.css?v=6.5.0" />
+    <link rel="stylesheet" href="../hero.css?v=6.6.0" />
+    <link rel="stylesheet" href="../downloads/downloads.css?v=6.5.0" />
+    <link rel="stylesheet" href="guide.css?v=6.6.0" />
+    <script defer src="../releases.js?v=6.5.0"></script>
+    <script defer src="guide.js?v=6.6.0"></script>
+    <noscript
+      ><style>
+        aside {
+          position: static;
+          max-height: none;
+        }
+      </style></noscript
+    >
+  </head>
+  <body class="guide-page">
+    <a class="skip" href="#overview">Skip to guide</a>
+    <svg
+      style="display: none"
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <symbol id="download" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+      </symbol>
+      <symbol id="external" viewBox="0 0 24 24">
+        <path d="M6 18 18 6M6 6h12v12" />
+      </symbol>
+      <symbol id="windows" viewBox="0 0 32 32">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M2 3h13v12H2zm15 0h13v12H17zM2 17h13v12H2zm15 0h13v12H17z"
+        />
+      </symbol>
+      <symbol id="linux" viewBox="0 0 40 40">
+        <g stroke="none">
+          <path
+            fill="#142839"
+            d="M19 1c-6 0-8 5-8 11 0 7-8 10-7 19 2 7 28 8 32-1 0-7-7-12-7-17 0-8-3-12-10-12Z"
+          />
+          <path
+            fill="white"
+            d="M14 16q6-5 11 0c0 3 6 8 5 14-1 7-19 6-20 1-1-6 4-11 4-15Z"
+          />
+          <ellipse cx="16" cy="11" rx="3" ry="4" fill="white" />
+          <ellipse cx="23" cy="11" rx="3.3" ry="4" fill="white" />
+          <ellipse cx="16.8" cy="11.6" rx="1.3" ry="2" fill="#152437" />
+          <ellipse cx="22.4" cy="11.6" rx="1.4" ry="2" fill="#152437" />
+          <path
+            fill="#f3a927"
+            d="M13 15Q19 10 26 15L20 19Q18 19 13 15ZM4 29l4-3q3 0 5 6l3 4Q13 40 2 36l1-4Zm22 4q2-6 5-6l4 3 3 4q-5 5-13 4Z"
+          />
+        </g>
+      </symbol>
+    </svg>
+    <header class="wrap">
+      <a href="../" class="brand"><img src="../mark.svg" alt="" />Lotus</a>
+      <nav aria-label="Main">
+        <a href="../">Overview</a><a href="../#features">Features</a
+        ><a href="./" aria-current="page">Get Started</a
+        ><a href="../downloads/">Downloads</a><a href="../#faq">FAQ</a>
+      </nav>
+      <div class="tools">
+        <a
+          href="../downloads/"
+          class="mobile-guide"
+          aria-label="Downloads"
+          title="Downloads"
+          ><svg aria-hidden="true"><use href="#download" /></svg
+        ></a>
+        <button id="theme" type="button" aria-label="Switch to dark mode">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              class="moon"
+              d="M20.7 14.2A9.1 9.1 0 0 1 9.8 3.3a9 9 0 1 0 10.9 10.9Z"
+            />
+            <g class="sun">
+              <circle cx="12" cy="12" r="4.3" />
+              <path
+                d="M12 1v2.5M12 20.5V23M1 12h2.5M20.5 12H23M4.2 4.2 6 6m12 12 1.8 1.8M4.2 19.8 6 18M18 6l1.8-1.8"
+              />
+            </g>
+          </svg>
+        </button>
+        <a
+          class="github"
+          href="https://github.com/ladyalcina/lotus/releases"
+          aria-label="GitHub Releases"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              fill="currentColor"
+              stroke="none"
+              d="M12 .7a11.5 11.5 0 0 0-3.63 22.41c.58.1.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.12-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.16c0 .31.21.67.79.55A11.5 11.5 0 0 0 12 .7Z"
+            />
+          </svg>
+          <span>GitHub Releases</span
+          ><svg aria-hidden="true"><use href="#external" /></svg>
+        </a>
+      </div>
+    </header>
+    <main class="wrap guide-layout">
+      <aside aria-label="Guide navigation">
+        <button
+          id="contents"
+          type="button"
+          aria-expanded="false"
+          aria-controls="topics"
+          hidden
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 5h16M4 12h16M4 19h16" /></svg
+          ><span>On this page</span
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+        <div id="topics">
+          <label class="search" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10" cy="10" r="7" />
+              <path d="m15 15 6 6" />
+            </svg>
+            <input
+              type="search"
+              id="search"
+              placeholder="Search guide"
+              aria-label="Search guide"
+              autocomplete="off"
+              aria-controls="links"
+              aria-keyshortcuts="Control+k Meta+k"
+            />
+            <kbd>Ctrl K</kbd></label
+          >
+          <div id="links">
+            <div class="group">
+              <h2>Get Started</h2>
+              <a href="#overview" aria-current="location">Overview</a>
+              <a href="#installation">Installation</a>
+              <a href="#quick-start">Quick start</a>
+            </div>
+            <div class="group">
+              <h2>Guides</h2>
+              <a href="#profiles">Profiles &amp; subscriptions</a>
+              <a href="#modes">Connection modes</a>
+              <a href="#routing">Routing</a>
+              <a href="#dns">DNS &amp; privacy</a>
+            </div>
+            <div class="group">
+              <h2>Help</h2>
+              <a href="#troubleshooting">Troubleshooting</a>
+              <a href="#guide-faq">FAQ</a>
+            </div>
+          </div>
+          <p role="status" id="empty" hidden>
+            No matching topics. Try “DNS” or “profile”.
+          </p>
+        </div>
+      </aside>
+      <article>
+        <section id="overview" tabindex="-1">
+          <div class="landscape">
+            <h1>Get Started</h1>
+            <a
+              id="version"
+              href="https://github.com/ladyalcina/lotus/releases/latest"
+              >Latest stable release</a
+            >
+          </div>
+          <h2>What is Lotus?</h2>
+          <p>
+            Lotus is a desktop VPN client for Windows and Linux. You can keep
+            multiple connections running and choose which one each app or
+            website uses. For example, you can send company sites through a work
+            VPN while your browser uses a personal connection for everything
+            else.
+          </p>
+          <p>
+            To connect, you’ll need a subscription URL, a share link or a
+            configuration file from your provider. Lotus doesn’t supply VPN
+            servers.
+          </p>
+          <div class="jump">
+            <a class="primary" href="../downloads/"
+              ><svg aria-hidden="true"><use href="#download" /></svg>Download
+              Lotus</a
+            ><a href="#quick-start"
+              >Quick start
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+            ></a>
+          </div>
+        </section>
+        <section id="installation" tabindex="-1">
+          <h2>Installation</h2>
+          <p>
+            Choose the package for your 64-bit desktop on the
+            <a href="../downloads/">Downloads page</a>. If you’re upgrading,
+            disconnect and back up your profiles and settings first.
+          </p>
+          <dl class="platforms">
+            <div>
+              <dt>
+                <svg aria-hidden="true"><use href="#windows" /></svg>Windows
+                <small>x64</small>
+              </dt>
+              <dd>
+                Run the <strong>EXE installer</strong> and approve the TUN
+                helper installation when prompted. Launch Lotus from the Start
+                menu.
+              </dd>
+            </div>
+            <div>
+              <dt>
+                <svg aria-hidden="true"><use href="#linux" /></svg>Linux
+                <small>x64</small>
+              </dt>
+              <dd>
+                Open the <strong>DEB</strong> on Debian or Ubuntu, or the
+                <strong>RPM</strong> on Fedora or RHEL, with your package
+                manager. Install it, then open Lotus from the applications menu.
+              </dd>
+            </div>
+          </dl>
+          <p class="fine">
+            Prefer an archive? Choose ZIP for Windows or TAR.GZ for Linux. You
+            can
+            <a href="https://github.com/ladyalcina/lotus#verify-a-download"
+              >verify the package signature</a
+            >
+            before installation.
+          </p>
+        </section>
+        <section id="quick-start" tabindex="-1">
+          <h2>Quick start</h2>
+          <ol class="steps-guide">
+            <li>
+              <h3>Import a profile</h3>
+              <p>
+                Open <strong>Profiles</strong> and choose
+                <strong>New profile</strong> (+). For a subscription URL, choose
+                <strong>Add subscription</strong>, paste the URL and select
+                <strong>Load subscription</strong>. For a single link or file,
+                see <a href="#profiles">other import options</a>.
+              </p>
+            </li>
+            <li>
+              <h3>Create a connection</h3>
+              <p>
+                On <strong>Home</strong>, select
+                <strong>Add connection</strong> (+). Choose
+                <strong>Auto</strong> under Engine or pick a compatible engine.
+                Select the profile, give the connection a name and choose
+                <strong>Save</strong>.
+              </p>
+            </li>
+            <li>
+              <h3>Choose a mode and connect</h3>
+              <p>
+                Under <strong>Network</strong>, choose
+                <strong>System TUN</strong> for device-wide routing or
+                <a href="#modes">choose a proxy mode</a>. Turn on the switch
+                beside your connection. Check its status on Home and open
+                <strong>Traffic</strong> to see which connections are carrying
+                data.
+              </p>
+            </li>
+          </ol>
+          <figure>
+            <a
+              href="../views/home.webp"
+              aria-label="Open full-size Home preview"
+              ><img
+                src="../views/home.webp"
+                alt="Lotus Home with Personal and Work running and Gaming switched off"
+                width="1280"
+                height="800"
+                loading="lazy"
+            /></a>
+            <figcaption>
+              Each connection has its own switch. Use
+              <strong>Stop all</strong> to disconnect them together.
+            </figcaption>
+          </figure>
+        </section>
+        <section id="profiles" tabindex="-1">
+          <h2>Profiles &amp; subscriptions</h2>
+          <p>
+            Open <strong>Profiles → New profile</strong> and match the import
+            option to what your provider sent you.
+          </p>
+          <dl>
+            <div>
+              <dt>Add subscription</dt>
+              <dd>
+                Enter a subscription URL and optionally name the group. Use the
+                group’s menu to refresh profiles or set up automatic updates.
+              </dd>
+            </div>
+            <div>
+              <dt>Add configuration</dt>
+              <dd>
+                Paste a single VLESS, VMess, Trojan or Shadowsocks share link.
+                Choose Xray or sing-box when creating a compatible connection.
+              </dd>
+            </div>
+            <div>
+              <dt>Import config file</dt>
+              <dd>
+                Choose a WireGuard <code>.conf</code> or OpenVPN
+                <code>.ovpn</code> file. If OpenVPN requires a username and
+                password, enter them in the app when prompted.
+              </dd>
+            </div>
+          </dl>
+        </section>
+        <section id="modes" tabindex="-1">
+          <h2>Connection modes</h2>
+          <p>
+            The mode on Home applies to all connections. Stop all active
+            connections before switching modes.
+          </p>
+          <dl>
+            <div>
+              <dt>System TUN</dt>
+              <dd>
+                Routes TCP and UDP traffic from apps through the system tunnel
+                according to your rules. Choose this for apps that ignore proxy
+                settings.
+              </dd>
+            </div>
+            <div>
+              <dt>System Proxy</dt>
+              <dd>
+                Lotus sets the system proxy for apps that use it and restores
+                the previous settings when the last connection stops. Other apps
+                can bypass it.
+              </dd>
+            </div>
+            <div>
+              <dt>Mixed Port</dt>
+              <dd>
+                Copy the local proxy address shown on Home into an individual
+                app’s HTTP or SOCKS5 settings. This mode handles TCP and leaves
+                system proxy settings unchanged.
+              </dd>
+            </div>
+          </dl>
+        </section>
+        <section id="routing" tabindex="-1">
+          <h2>Routing</h2>
+          <p>
+            To split personal and work traffic, first add both connections on
+            Home. Stop all connections to edit rule matches. In
+            <strong>Routing</strong>, choose the routing profile you want to
+            edit.
+          </p>
+          <ol>
+            <li>
+              Set the <strong>Default route</strong> to your personal
+              connection.
+            </li>
+            <li>
+              Choose <strong>Add rule</strong> and enter your work domain.
+              Assign the rule to your work connection and place it above broader
+              rules. The first matching rule wins.
+            </li>
+            <li>
+              Use <strong>Test route</strong> with the domain to preview the
+              decision. Check <strong>Traffic</strong> separately to see live
+              activity.
+            </li>
+          </ol>
+          <figure>
+            <a
+              href="../views/routing.webp"
+              aria-label="Open full-size routing map"
+              ><img
+                src="../views/routing.webp"
+                alt="Example routing map with private networks assigned to Work and the default route assigned to Personal"
+                width="1280"
+                height="800"
+                loading="lazy"
+            /></a>
+            <figcaption>
+              Map, Flow and Rules show the same routing profile.
+              <strong>Device internet</strong> sends traffic outside the VPN.
+              <strong>Block</strong> rejects it.
+            </figcaption>
+          </figure>
+        </section>
+        <section id="dns" tabindex="-1">
+          <h2>DNS &amp; privacy</h2>
+          <p>
+            Open <strong>Settings → DNS</strong> to review how Lotus resolves
+            names. With <strong>System DNS</strong> for bootstrap, your network
+            resolver can see the VPN server names Lotus looks up.
+          </p>
+          <p>
+            For private domains that must stay on a company resolver, edit the
+            connection and choose <strong>Server DNS</strong> for VPN DNS. This
+            requires an OpenVPN or WireGuard server that supplies DNS addresses.
+            Without them, the lookup fails.
+          </p>
+          <p>
+            Save your changes, then reconnect.
+            <a href="https://github.com/ladyalcina/lotus/releases/tag/v0.36.4"
+              >Read about the DNS defaults in 0.36.4</a
+            >.
+          </p>
+        </section>
+        <section id="troubleshooting" tabindex="-1">
+          <h2>Troubleshooting</h2>
+          <dl>
+            <div>
+              <dt>Profile missing</dt>
+              <dd>
+                Check that you imported it in Profiles. If it’s missing from the
+                connection dialog, select Auto or an engine that supports the
+                profile.
+              </dd>
+            </div>
+            <div>
+              <dt>Connection fails</dt>
+              <dd>
+                In Profiles, open the configuration menu and choose
+                <strong>Test configuration</strong>. Check
+                <strong>Diagnostics</strong> for the failure stage before
+                changing settings.
+              </dd>
+            </div>
+            <div>
+              <dt>Wrong route</dt>
+              <dd>
+                Check the active routing profile and rule order. If an app
+                ignores the system proxy, try System TUN. Stop all connections
+                before changing modes.
+              </dd>
+            </div>
+          </dl>
+          <p>
+            For installation or release problems,
+            <a href="https://github.com/ladyalcina/lotus/issues"
+              >check GitHub Issues</a
+            >. Remove credentials, private keys, subscription URLs and sensitive
+            log entries before sharing a report.
+          </p>
+        </section>
+        <section id="guide-faq" tabindex="-1">
+          <h2>FAQ</h2>
+          <details>
+            <summary>Can I try Lotus without a VPN profile?</summary>
+            <p>
+              Yes. The <a href="../#features">interactive demo</a> uses sample
+              connections and traffic. For a real connection, you’ll need a
+              profile from a provider.
+            </p>
+          </details>
+          <details>
+            <summary>Can I run two VPNs at the same time?</summary>
+            <p>
+              Yes. Add each as a separate connection, choose a default route and
+              assign matching rules to the other connection. Start each with its
+              own switch.
+            </p>
+          </details>
+          <details>
+            <summary>How does Kill Switch work on Windows?</summary>
+            <p>
+              Windows Multi supports strict Kill Switch in System TUN from
+              version 0.36.1. Stop all connections and turn off Windows DNS
+              before enabling it. It blocks device internet and LAN bypasses
+              until you intentionally disconnect the last VPN. See the
+              <a href="https://github.com/ladyalcina/lotus/releases/tag/v0.36.1"
+                >Windows release notes</a
+              >.
+            </p>
+          </details>
+          <div class="end-links">
+            <a href="../#features">Try the demo</a
+            ><a href="../downloads/">Downloads →</a>
+          </div>
+        </section>
+      </article>
+    </main>
+  </body>
+</html>
