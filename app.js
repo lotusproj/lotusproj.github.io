@@ -1016,7 +1016,10 @@ function view(n) {
   zoomGallery(false);
   current = (n + shots.length) % shots.length;
   shots.forEach((img, i) => (img.hidden = i !== current));
-  $("#galleryTitle").textContent = "Lotus 0.36.0";
+  $("#galleryTitle").textContent = lang(
+    "Lotus · App preview",
+    "لوتوس · نمای برنامه",
+  );
   const tabs = $$(".gallery-tabs button");
   tabs.forEach((tab, i) => {
     tab.textContent = previewTabs[i].textContent.trim();
@@ -1128,3 +1131,31 @@ function openTraffic() {
 }
 window.addEventListener("hashchange", openTraffic);
 openTraffic();
+
+// Use the same public stable release feed as the Lotus desktop updater.
+const releaseFeed =
+  "https://api.github.com/repos/ladyalcina/lotus/releases/latest";
+const releaseInterval = 5 * 60 * 1000;
+let lastCheck = 0;
+async function refreshRelease() {
+  if (document.hidden || Date.now() - lastCheck < releaseInterval) return;
+  lastCheck = Date.now();
+  try {
+    const response = await fetch(releaseFeed, {
+      credentials: "omit",
+      referrerPolicy: "no-referrer",
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!response.ok) return;
+    const release = await response.json();
+    if (release.draft || release.prerelease) return;
+    const match = /^v?(\d+\.\d+\.\d+)$/.exec(release.tag_name);
+    if (match) $("#releaseName").textContent = "Lotus " + match[1];
+  } catch {
+    // Keep the last confirmed label if GitHub is unreachable.
+  }
+}
+refreshRelease();
+setInterval(refreshRelease, releaseInterval);
+document.addEventListener("visibilitychange", refreshRelease);
+window.addEventListener("pageshow", refreshRelease);
