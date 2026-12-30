@@ -1,3 +1,6 @@
+import { paintNight, drawNight, nightX } from "./evening.js?v=6.4.1";
+let night = document.documentElement.dataset.theme === "dark";
+let bloomProgress = night ? 0 : 1;
 // The landscape is painted once per resize. The moving layer also carries the flowers and their reflections.
 const canvas = document.querySelector("#scene"),
   fx = document.querySelector("#motion");
@@ -251,6 +254,17 @@ function paint() {
   water = H - (mobile ? W * 0.255 : Math.min(H * 0.295, scale * 228));
   sun = mobile ? W * 0.62 : W * 0.733;
   boat = mobile ? W * 0.5 : W * 0.684;
+  branchScale = mobile ? W / 1050 : Math.min(W / 1390, H / 705);
+  branchY = mobile
+    ? H - room + 12
+    : Math.max(113, (water - 273 * scale) * 0.43);
+  if (night) water = paintNight(g, W, H, mobile, room);
+  else paintDay();
+  setupBranch();
+  g = fx.getContext("2d");
+  draw();
+}
+function paintDay() {
   line(
     0,
     0,
@@ -489,13 +503,6 @@ function paint() {
         [0.91, "#e7f4ff00"],
       ),
     );
-  branchScale = mobile ? W / 1050 : Math.min(W / 1390, H / 705);
-  branchY = mobile
-    ? H - room + 12
-    : Math.max(113, (water - 273 * scale) * 0.43);
-  setupBranch();
-  g = fx.getContext("2d");
-  draw();
 }
 // Paint the sprig once. Its origin is the edge of the frame, just below the header.
 let branchY, branchScale;
@@ -939,7 +946,40 @@ function pad(x, y, r, turn) {
 }
 const petal = new Path2D("M0 0 C-15 -6 -9 -20 0 -33 C4 -24 19 -8 0 0Z");
 const petalFold = new Path2D("M0 0 Q7 -11 0 -33 Q19 -9 0 0Z");
-function bloom(t, pink, open = 1) {
+// The outer petals wrap around a pointed bud, hiding the golden center.
+const bud = new Path2D("M0 0 C-17 -4 -12 -22 0 -36 C12 -22 17 -4 0 0Z");
+const budFold = new Path2D("M0 0 C-15 -4 -13 -18 -6 -27 C-6 -15 12 -11 0 0Z");
+const sepal = new Path2D(
+  "M0 1 Q-10 -1 -11 -12 Q-6 -6 0 -4 Q6 -6 11 -12 Q10 -1 0 1Z",
+);
+function closedBud(pink) {
+  g.fillStyle = gradient(
+    -36,
+    0,
+    [0, "#fff8ff"],
+    [0.42, pink ? "#ffb9d1" : "#d9e3ff"],
+    [1, pink ? "#bd558d" : "#7f91dc"],
+  );
+  g.fill(bud);
+  g.strokeStyle = pink ? "#ffe4f2" : "#fcfaff";
+  g.lineWidth = 0.9;
+  g.stroke(bud);
+  for (const side of [-1, 1]) {
+    g.save();
+    g.scale(side, 1);
+    g.fillStyle = side < 0 ? "#ffffff66" : "#ffffff38";
+    g.fill(budFold);
+    g.stroke(budFold);
+    g.restore();
+  }
+  g.fillStyle = "#69afa4";
+  g.fill(sepal);
+}
+function bloom(t, pink, open) {
+  const wrap = clamp(1 - open * 3);
+  if (wrap === 1) return closedBud(pink);
+  g.save();
+  g.globalAlpha *= 1 - wrap;
   const light = pink ? "#fff1f6" : "#fffef9",
     mid = pink ? "#ffbbd1" : "#ecedff",
     shade = pink ? "#e374a5" : "#a8b7ef";
@@ -964,25 +1004,45 @@ function bloom(t, pink, open = 1) {
     petalAt(side * (1.12 + sway), 1, 0.86);
     petalAt(side * (0.345 + sway), 0.78, 0.85);
   }
-  ellipse(0, -10, 7, 4, "#e89838");
-  ellipse(0, -11, 6, 2.4, "#ffdf72");
+  if (open > 0.35) {
+    g.save();
+    g.globalAlpha *= clamp((open - 0.35) * 3);
+    ellipse(0, -10, 7, 4, "#e89838");
+    ellipse(0, -11, 6, 2.4, "#ffdf72");
+    g.restore();
+  }
   for (const side of [-1, 1]) {
     petalAt(side * (1.41 + sway), 0.91, 0.73);
     petalAt(side * (0.97 + sway), 0.57, 0.79);
   }
   petalAt(0.04, 0.31, 0.7);
+  g.restore();
+  if (wrap > 0) {
+    g.save();
+    g.globalAlpha *= wrap;
+    closedBud(pink);
+    g.restore();
+  }
+}
+const eveningGarden = [
+  [0.315, 0.46, 0.68, 0.8, 0, 1],
+  [0.225, 0.86, 1.12, 3.2, 1, -1],
+  [0.575, 0.72, 0.87, 4.8, 1, -1],
+  [0.74, 0.91, 1.04, 2.8, 0, 1],
+];
+function garden() {
+  if (night) return eveningGarden;
+  return mobile ? narrowGarden : lakeGarden;
 }
 function lotuses(t) {
   const surface = H - water;
   const unit = Math.min(mobile ? W / 675 : W / 1400, surface / 180);
-  for (const [x, depth, size, phase, tint, side] of mobile
-    ? narrowGarden
-    : lakeGarden) {
+  for (const [x, depth, size, phase, tint, side] of garden()) {
     const wave = t * (1.12 + depth * 0.4) + phase;
     const k = unit * size;
     g.save();
     g.translate(
-      W * x + k * 3.2 * sin(t * 0.56 + phase),
+      W * (night ? nightX(x) : x) + k * 3.2 * sin(t * 0.56 + phase),
       water + depth * surface + k * 1.35 * sin(wave),
     );
     g.scale(k, k);
@@ -992,7 +1052,7 @@ function lotuses(t) {
       ellipse(
         4 * sway,
         9 + i * 3.4,
-        21 - i * 3 + sway * 2,
+        (21 - i * 3 + sway * 2) * (0.45 + 0.55 * bloomProgress),
         1.1,
         tint ? "#ffbdd96b" : "#fff9f588",
       );
@@ -1008,7 +1068,7 @@ function lotuses(t) {
     pad(-side * 9, 2, 34, side === 1 ? 2.45 : 0.67);
     pad(side * 18, 5, 21, 0.92 + phase);
     g.rotate(0.034 * sin(wave));
-    bloom(wave, tint, 0.957 + 0.043 * sin(0.67 * wave));
+    bloom(wave, tint, bloomProgress * (0.957 + 0.043 * sin(0.67 * wave)));
     g.restore();
   }
 }
@@ -1024,17 +1084,25 @@ hero.addEventListener("click", (event) => {
       ? rect.right - event.clientX
       : event.clientX - rect.left) / rect.width;
   const depth = (event.clientY - rect.top - water) / (H - water);
-  const shore = mobile ? 0.83 - depth * 0.12 : 0.91 - depth * 0.065;
-  if (depth < 0.12 || depth > 0.97 || x < (mobile ? 0.035 : 0.422) || x > shore)
-    return;
-  const group = mobile ? narrowGarden : lakeGarden;
+  const start = night
+    ? nightX(depth < 0.35 ? 0.36 : 0.19)
+    : mobile
+      ? 0.035
+      : 0.422;
+  const shore = night
+    ? nightX(depth < 0.4 ? 0.64 : 0.78)
+    : mobile
+      ? 0.83 - depth * 0.12
+      : 0.91 - depth * 0.065;
+  if (depth < 0.12 || depth > 0.97 || x < start || x > shore) return;
+
   const blocked =
-    group.some(
+    garden().some(
       ([a, b]) =>
-        Math.abs(a - x) * W < 48 * scale &&
+        Math.abs((night ? nightX(a) : a) - x) * W < 48 * scale &&
         Math.abs(b - depth) * (H - water) < 30 * scale,
     ) ||
-    (Math.abs(x * W - boat) < 68 * scale && depth < 0.6);
+    (!night && Math.abs(x * W - boat) < 68 * scale && depth < 0.6);
   taps = taps
     .filter(
       (tap) =>
@@ -1054,24 +1122,31 @@ function touchWater(t) {
     ripple(0, 0, 115 * k, age / 2);
     ripple(0, 0, 94 * k, (age - 0.21) / 1.9);
     if (flower && age > 0.08) {
-      const open = 1 - Math.pow(1 - clamp((age - 0.08) / 1.24), 3);
-      g.globalAlpha = clamp(7 - age) * clamp(open * 4);
-      g.scale(k * open, k * open);
+      const growth = 1 - Math.pow(1 - clamp((age - 0.08) / 1.24), 3);
+      g.globalAlpha = clamp(7 - age) * clamp(growth * 4);
+      g.scale(k * growth, k * growth);
       ellipse(0, 4, 39, 7, "#22577955");
       pad(-9, 2, 30, 2.71);
       pad(20, 5, 21, 0.78);
       g.rotate(0.036 * sin(t * 1.6));
-      bloom(age, true, open);
+      bloom(age, true, growth * bloomProgress);
     }
     g.restore();
   }
 }
 
 function draw() {
+  if (window.paused || !visible) bloomProgress = night ? 0 : 1;
   let t = clock;
   g.clearRect(0, 0, W, H);
+  if (night) drawNight(g, t);
   fallingPetals(t);
   shakenPetals(t);
+  if (!night) dayMotion(t);
+  touchWater(t);
+  lotuses(t);
+}
+function dayMotion(t) {
   g.save();
   g.translate(sun, water);
   g.scale(scale, scale);
@@ -1186,8 +1261,6 @@ function draw() {
   );
   line(-42, -6, 85, 2, "#fff");
   g.restore();
-  touchWater(t);
-  lotuses(t);
 }
 function animate(now) {
   if (!g || !visible || document.hidden || window.paused) {
@@ -1201,6 +1274,7 @@ function animate(now) {
   ) {
     const dt = Math.min(0.06, (now - last) / 1000);
     settleBranch(dt);
+    bloomProgress = clamp(bloomProgress + dt * (night ? -1.4 : 0.85));
     clock += dt;
     last = now;
     draw();
@@ -1245,3 +1319,8 @@ document.addEventListener("visibilitychange", () => {
   if (!document.hidden) restoreScene();
 });
 window.addEventListener("motionchange", play);
+window.addEventListener("themechange", () => {
+  night = document.documentElement.dataset.theme === "dark";
+  taps = [];
+  restoreScene();
+});

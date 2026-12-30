@@ -1,8 +1,7 @@
 const $ = (q) => document.querySelector(q),
   $$ = (q) => [...document.querySelectorAll(q)];
 const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-let suspended = false,
-  picture = 0;
+let suspended = false;
 let fa = false,
   step = 0,
   selected = 0,
@@ -13,7 +12,10 @@ let fa = false,
 const enabled = [true, true, false],
   targets = [1, 3, 0];
 const names = ["Personal", "Work", "Gaming", "Device internet"];
-const colors = ["#225bea", "#8243db", "#d17f20", "#168576"];
+// Use the same hues for the SVG routes, chart legend and canvas series.
+const connections = ["personal", "work", "gaming", "device"];
+const colors = connections.map((name) => "var(--route-" + name + ")");
+const isDark = () => document.documentElement.dataset.theme === "dark";
 const labels = [
   "Amsterdam · Xray",
   "Tokyo · OpenVPN",
@@ -37,8 +39,6 @@ function motion(pause) {
   $("#pauseBtn").ariaLabel = pause
     ? lang("Resume motion", "ادامهٔ حرکت")
     : lang("Pause motion", "توقف حرکت");
-  $("#nightPause").innerHTML = $("#pauseBtn").innerHTML;
-  $("#nightPause").ariaLabel = $("#pauseBtn").ariaLabel;
   window.dispatchEvent(new Event("motionchange"));
   autoLabel();
 }
@@ -188,7 +188,7 @@ function show(n) {
 }
 function home() {
   $("#screen").innerHTML =
-    '<div><div class="running"><img src="mark.svg" alt=""><div><span id="count" aria-live="polite"></span><small>3 connections · System TUN</small></div></div><div class="panel">' +
+    '<div><div class="running"><img src="mark.svg" alt=""><div><span id="count" aria-live="polite"></span><small dir="ltr">3 connections · System TUN</small></div></div><div class="panel">' +
     enabled
       .map(
         (_, i) =>
@@ -216,7 +216,27 @@ function home() {
 }
 // The dashboard and detail view share a rolling 30-second sample window.
 // Every half-second has a stable value, even while the chart scrolls.
-const ink = ["#2060ee", "#8951e8", "#ea8825", "#079f95"];
+function chartPalette() {
+  const style = getComputedStyle($(".stage"));
+  const value = (name) => style.getPropertyValue("--" + name).trim();
+  return {
+    ink: connections.map((name) => value("series-" + name)),
+    axis: value("axis"),
+    grid: value("grid"),
+    outline: value("outline"),
+    idle: value("idle"),
+    idleDot: value("idle-dot"),
+    cursor: value("cursor-line"),
+    average: value("average"),
+    badge: value("badge"),
+  };
+}
+let palette = chartPalette();
+window.addEventListener("themechange", () => {
+  palette = chartPalette();
+  if (step === 0) traces();
+  if (step === 2) plot(false);
+});
 let trafficTime = 0,
   trafficFrame = 0,
   previousTime = null;
@@ -321,7 +341,7 @@ function river(ctx, values, color, x, y, offset, mini = false, dim = false) {
   shade.addColorStop(1, color + "06");
   ctx.fillStyle = shade;
   ctx.fill(fill);
-  ctx.strokeStyle = "#ffffffb0";
+  ctx.strokeStyle = palette.outline;
   ctx.lineWidth = mini ? 2.8 : 4.6;
   ctx.stroke(path);
   ctx.strokeStyle = color;
@@ -343,15 +363,15 @@ function traces() {
     const { ctx, w, h } = layer,
       values = series(k);
     if (!values) {
-      ctx.fillStyle = "#c4d2e7";
+      ctx.fillStyle = palette.idle;
       ctx.fillRect(1, h / 2, w - 7, 1.5);
-      dot(ctx, w - 5, h / 2, 2.4, "#b2c5e1");
+      dot(ctx, w - 5, h / 2, 2.4, palette.idleDot);
       return;
     }
     river(
       ctx,
       values,
-      ink[k],
+      palette.ink[k],
       (n) => (n * (w - 6)) / 60,
       (v) => h - 1 - (v * (h - 5)) / 390,
       60,
@@ -692,7 +712,7 @@ function updateLegend() {
         (
           name,
           k,
-        ) => `<button class="chart-row" aria-pressed="false" style="--series:${ink[k]}" ${enabled[k] === false ? "disabled" : ""}>
+        ) => `<button class="chart-row" aria-pressed="false" style="--series:var(--series-${connections[k]})" ${enabled[k] === false ? "disabled" : ""}>
       <span dir="ltr"><i></i>${name}</span><b dir="ltr"></b></button>`,
       )
       .join("");
@@ -783,13 +803,13 @@ function plot(updateNumbers = true) {
     y = (v) => bottom - (v * (bottom - top)) / max;
   ctx.font = "600 " + (w < 360 ? 10 : 11) + "px Manrope,Vazir,sans-serif";
   ctx.textBaseline = "middle";
-  ctx.fillStyle = "#627899";
+  ctx.fillStyle = palette.axis;
   ctx.textAlign = "right";
   for (let i = 0; i <= 4; i++) {
     const value = (i * max) / 4,
       at = y(value);
     ctx.setLineDash(i ? [3, 4] : []);
-    ctx.strokeStyle = "#dbe6f5";
+    ctx.strokeStyle = palette.grid;
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(left, at);
@@ -808,12 +828,12 @@ function plot(updateNumbers = true) {
     );
   }
   if (inspected !== null) {
-    ctx.fillStyle = "#244880";
+    ctx.fillStyle = palette.cursor;
     ctx.fillRect(x(offset) - 0.6, top, 1.2, bottom - top);
   }
   if (total) {
-    river(ctx, sum, ink[0], x, y, offset);
-    ctx.strokeStyle = "#3771da99";
+    river(ctx, sum, palette.ink[0], x, y, offset);
+    ctx.strokeStyle = palette.average;
     ctx.setLineDash([5, 4]);
     ctx.lineWidth = 1.2;
     ctx.beginPath();
@@ -825,21 +845,30 @@ function plot(updateNumbers = true) {
       const peak = history.indexOf(readings[1]);
       if (peak < 59) {
         dot(ctx, x(peak), y(readings[1]), 5.5, "white");
-        dot(ctx, x(peak), y(readings[1]), 4, ink[1]);
+        dot(ctx, x(peak), y(readings[1]), 4, palette.ink[1]);
       }
     }
   } else {
     sets.forEach((v, k) => {
       if (v && k !== highlighted)
-        river(ctx, v, ink[k], x, y, offset, false, highlighted !== null);
+        river(
+          ctx,
+          v,
+          palette.ink[k],
+          x,
+          y,
+          offset,
+          false,
+          highlighted !== null,
+        );
     });
     if (highlighted !== null)
-      river(ctx, values, ink[highlighted], x, y, offset);
+      river(ctx, values, palette.ink[highlighted], x, y, offset);
   }
   if (inspected !== null) {
     const width = ctx.measureText(stamp).width + 18,
       u = Math.max(0, Math.min(w - width, x(offset) - width / 2));
-    ctx.fillStyle = "#163465";
+    ctx.fillStyle = palette.badge;
     ctx.beginPath();
     const badgeY =
       sets.some((set) => set && y(readRate(set, offset)) < 31) ||
@@ -962,12 +991,75 @@ $("#auto").onclick = () => {
     autoLabel();
   } else start();
 };
-$("#nightPause").onclick = $("#pauseBtn").onclick = () => {
+$("#pauseBtn").onclick = () => {
   motion(!window.paused);
   maybePlay();
 };
 reduce.onchange = () => motion(reduce.matches);
 const strings = $$("[data-fa]").map((el) => [el, el.textContent]);
+const themeButton = $("#theme");
+function themeLabel() {
+  themeButton.ariaLabel = isDark()
+    ? lang("Switch to light mode", "تغییر به حالت روشن")
+    : lang("Switch to dark mode", "تغییر به حالت تاریک");
+  const period = localPeriod();
+  const next = new Date(period.until).toLocaleTimeString(
+    fa ? "fa-IR" : "en-GB",
+    {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    },
+  );
+  themeButton.title =
+    themeButton.ariaLabel +
+    " · " +
+    (overrideUntil === period.until
+      ? lang("Resume automatic theme", "بازگشت به حالت خودکار")
+      : lang("Until " + next, "تا ساعت " + next));
+}
+function syncTheme() {
+  const { theme } = localPeriod();
+  if (document.documentElement.dataset.theme !== theme) {
+    document.documentElement.dataset.theme = theme;
+    shots.forEach((img) => img.removeAttribute("src"));
+    if (gallery.open) view(current);
+    window.dispatchEvent(new Event("themechange"));
+  }
+  themeLabel();
+}
+function switchTheme() {
+  const { until } = localPeriod();
+  overrideUntil = overrideUntil === until ? 0 : until;
+  try {
+    if (overrideUntil) localStorage.setItem(themeKey, String(until));
+    else localStorage.removeItem(themeKey);
+  } catch {}
+  syncTheme();
+}
+themeButton.onclick = () => {
+  if (document.startViewTransition && !window.paused && !reduce.matches)
+    document.startViewTransition(switchTheme);
+  else switchTheme();
+};
+
+// Recheck the local clock at minute boundaries and immediately after sleep,
+// timezone changes while away, or a switch in another Lotus tab.
+let themeTimer;
+function followClock() {
+  clearTimeout(themeTimer);
+  if (document.hidden) return;
+  syncTheme();
+  themeTimer = setTimeout(followClock, 60000 - (Date.now() % 60000));
+}
+window.addEventListener("storage", (event) => {
+  if (event.key !== themeKey && event.key !== null) return;
+  overrideUntil = Number(event.newValue);
+  followClock();
+});
+window.addEventListener("pageshow", followClock);
+window.addEventListener("focus", followClock);
+document.addEventListener("visibilitychange", followClock);
 function language(farsi) {
   fa = farsi;
   document.documentElement.lang = fa ? "fa" : "en";
@@ -983,7 +1075,7 @@ function language(farsi) {
   $("#prev").ariaLabel = lang("Previous", "قبلی");
   $("#next").ariaLabel = lang("Next", "بعدی");
   setup();
-  choosePicture(picture);
+  themeLabel();
 }
 $("#lang").onclick = () => {
   language(!fa);
@@ -995,10 +1087,10 @@ try {
   fa = !$("#lang").hidden && localStorage.getItem("lotus-lang") === "fa";
 } catch {}
 const gallery = $("#gallery"),
-  shots = $$(".shots img"),
-  previewTabs = $$(".view-tabs button");
+  shots = $$(".shots img");
 language(fa);
 let current = 0;
+followClock();
 function zoomGallery(zoomed) {
   const box = $(".shots"),
     button = $("#zoom");
@@ -1015,14 +1107,20 @@ $("#zoom").onclick = () =>
 function view(n) {
   zoomGallery(false);
   current = (n + shots.length) % shots.length;
+  const shot = shots[current];
+  const src = isDark() ? shot.dataset.dark : shot.dataset.light;
+  if (shot.getAttribute("src") !== src) shot.src = src;
   shots.forEach((img, i) => (img.hidden = i !== current));
-  $("#galleryTitle").textContent = lang(
-    "Lotus · App preview",
-    "لوتوس · نمای برنامه",
+  $("#galleryTitle").textContent = isDark()
+    ? lang("Lotus · Dark preview", "لوتوس · پیش‌نمایش تیره")
+    : lang("Lotus · App preview", "لوتوس · نمای برنامه");
+  const titles = lang(
+    ["Home", "Routing map", "Flow", "Traffic"],
+    ["خانه", "نقشهٔ مسیر", "جریان", "ترافیک"],
   );
   const tabs = $$(".gallery-tabs button");
   tabs.forEach((tab, i) => {
-    tab.textContent = previewTabs[i].textContent.trim();
+    tab.textContent = titles[i];
     tab.setAttribute("aria-pressed", String(i === current));
   });
   $("#number").textContent = current + 1 + " / " + shots.length;
@@ -1032,52 +1130,11 @@ shots.forEach((_, i) => {
   tab.onclick = () => view(i);
   $(".gallery-tabs").append(tab);
 });
-function choosePicture(n) {
-  picture = (n + shots.length) % shots.length;
-  previewTabs.forEach((tab, i) =>
-    tab.setAttribute("aria-pressed", String(i === picture)),
-  );
-  const descriptions = [
-    lang(
-      "Check which connections are running, then start or stop them individually.",
-      "اتصال‌های فعال رو یک‌جا ببین و هر کدوم رو جداگانه روشن یا خاموش کن.",
-    ),
-    lang(
-      "Follow each rule to its destination. Drag a route to change where it goes.",
-      "مسیر هر قانون رو تا مقصد ببین. برای تغییر مسیر، خط رو به مقصد جدید بکش.",
-    ),
-    lang(
-      "Read the rules in order and see which connection handles everything else.",
-      "قانون‌ها رو به‌ترتیب بررسی کن و ببین بقیهٔ ترافیک از کدوم اتصال می‌گذره.",
-    ),
-    lang(
-      "Compare upload and download speeds across your active connections.",
-      "سرعت ارسال و دریافت رو بین اتصال‌های فعال مقایسه کن.",
-    ),
-  ];
-  $("#caption").textContent = descriptions[picture];
-  const still = $("#still");
-  const changed = still.src !== shots[picture].src;
-  if (changed) still.src = shots[picture].src;
-  $("#browse").ariaLabel =
-    lang("Enlarge screenshot of ", "بزرگ‌نمایی تصویر ") +
-    previewTabs[picture].textContent.trim();
-  if (changed && !window.paused && !reduce.matches)
-    still.animate(
-      [
-        { opacity: 0.55, transform: "translateY(5px)" },
-        { opacity: 1, transform: "none" },
-      ],
-      { duration: 280, easing: "ease-out" },
-    );
-}
-previewTabs.forEach((btn, i) => (btn.onclick = () => choosePicture(i)));
 function openGallery(n) {
   if (tour) stop(false);
   gallery.showModal();
   view(n);
 }
-$("#browse").onclick = () => openGallery(picture);
 $(".gallery").onclick = () => openGallery(0);
 gallery.onclose = maybePlay;
 function swipe(box, advance) {
@@ -1110,7 +1167,6 @@ function swipe(box, advance) {
   );
 }
 swipe($(".shots"), (d) => view(current + d));
-swipe($("#browse"), (d) => choosePicture(picture + (fa ? -d : d)));
 $("#close").onclick = () => gallery.close();
 $("#prev").onclick = () => view(current - 1);
 $("#next").onclick = () => view(current + 1);

@@ -1,8 +1,4 @@
-// The last view of the lake sits below the gallery. The shoreline is drawn
-// once per resize, with a transparent second canvas for stars and lanterns.
-const sky = document.querySelector("#nightSky"),
-  lights = document.querySelector("#lights");
-const area = document.querySelector("#workspace");
+// Both landscapes use the hero's two canvases and a single animation clock.
 const pi = Math.PI;
 let ctx,
   w,
@@ -12,9 +8,7 @@ let ctx,
   moon,
   seed,
   stars,
-  visible = false,
-  frame = 0,
-  last = 0,
+  small,
   t = 0;
 function random() {
   seed = (seed * 16807) % 2147483647;
@@ -117,30 +111,26 @@ function pagoda(x, y, s) {
   }
   ctx.restore();
 }
-function paint() {
-  w = area.clientWidth;
-  h = area.clientHeight;
-  if (!w || !h) return;
-  const small = matchMedia("(max-width: 759px)").matches;
-  const dpr = Math.min(devicePixelRatio, 2, Math.sqrt(4e6 / (w * h)));
-  for (const layer of [sky, lights]) {
-    layer.width = Math.round(w * dpr);
-    layer.height = Math.round(h * dpr);
-    layer.getContext("2d").setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  ctx = sky.getContext("2d");
-  const compact = matchMedia("(max-height: 780px)").matches;
+// Keep the pagoda and moon clear of the desktop headline.
+export function nightX(x) {
+  return small ? x : 0.48 + x * 0.52;
+}
+export function paintNight(context, width, height, mobile, room) {
+  ctx = context;
+  w = width;
+  h = height;
+  small = mobile;
   scale = small
-    ? Math.min(compact ? 0.73 : 0.94, w / 570 + 0.12)
-    : Math.min(1.38, Math.max(0.84, w / 1450));
+    ? Math.min((room - 24) / 250, w / 520)
+    : Math.min(h / 340, w / 850);
   seed = 5927;
   const s = scale;
   shore = h - 95 * s;
-  moon = w * (small ? 0.53 : 0.43);
+  moon = w * nightX(small ? 0.53 : 0.48);
   const y = shore - 85 * s;
   band(0, shore, [
     [0, "#081d42"],
-    [0.56, "#173e7a"],
+    [0.59, "#102f62"],
     [0.78, "#3764a8"],
     [0.92, "#a18bbb"],
     [1, "#ffbead"],
@@ -165,7 +155,7 @@ function paint() {
   }
   const mountains = (points, color, base = 0, trees = 0) =>
     ridge(
-      points.map(([x, v]) => [x * w, shore - v * s]),
+      points.map(([x, v]) => [x === 0 ? 0 : nightX(x) * w, shore - v * s]),
       color,
       shore + base * s,
       trees,
@@ -251,7 +241,7 @@ function paint() {
     );
   }
   const island = small ? 0.174 : 0.153;
-  pagoda(w * island, shore - 28 * s, s * (small ? 0.86 : 1));
+  pagoda(w * nightX(island), shore - 28 * s, s * (small ? 0.86 : 1));
   mountains(
     [
       [0, 75],
@@ -329,8 +319,15 @@ function paint() {
     104,
     14,
   );
-  ctx = lights.getContext("2d");
-  draw();
+  if (!small) {
+    const shade = ctx.createLinearGradient(0, 0, w * 0.565, 0);
+    shade.addColorStop(0, "#071936");
+    shade.addColorStop(0.55, "#081c3bf7");
+    shade.addColorStop(0.79, "#0c244cdb");
+    shade.addColorStop(1, "#0c244c00");
+    rect(0, 0, w, h, shade);
+  }
+  return shore;
 }
 function lantern(x, y, size, phase) {
   ctx.save();
@@ -356,9 +353,9 @@ function lantern(x, y, size, phase) {
   glow(0, -6, 14, 14, "#ffef9bae");
   ctx.restore();
 }
-function draw() {
-  if (!ctx) return;
-  ctx.clearRect(0, 0, w, h);
+export function drawNight(context, time) {
+  ctx = context;
+  t = time;
   for (const [x, y, r, p] of stars) {
     ctx.globalAlpha = 0.56 + 0.32 * Math.sin(t * 1.63 + p);
     rect(x, y, r, r, "#fff6e3");
@@ -391,38 +388,10 @@ function draw() {
   ]) {
     const phase = 43 * x;
     lantern(
-      w * x + scale * 6 * Math.sin(t * 0.38 + phase),
+      w * nightX(x) + scale * 6 * Math.sin(t * 0.38 + phase),
       shore + scale * (z + 1.25 * Math.sin(t * 1.4 + phase)),
       scale * r,
       phase,
     );
   }
 }
-function animate(now) {
-  frame = 0;
-  if (!visible || document.hidden || window.paused) return;
-  if (now - last > 40) {
-    t += Math.min(0.08, (now - last) / 1000);
-    last = now;
-    draw();
-  }
-  play();
-}
-function play() {
-  if (!frame && visible && !document.hidden && !window.paused)
-    frame = requestAnimationFrame(animate);
-}
-new ResizeObserver(paint).observe(area);
-new IntersectionObserver(([entry]) => {
-  visible = entry.isIntersecting;
-  play();
-}).observe(area);
-for (const layer of [sky, lights])
-  layer.addEventListener("contextrestored", paint);
-window.addEventListener("motionchange", play);
-document.addEventListener("visibilitychange", () => {
-  if (!document.hidden) {
-    paint();
-    play();
-  }
-});

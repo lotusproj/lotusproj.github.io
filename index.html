@@ -8,12 +8,29 @@
       name="description"
       content="Explore the Lotus desktop VPN client. Try multiple connections, visual routing and per-connection traffic in an interactive preview."
     />
+    <script>
+      // Pick the first frame before the stylesheets load. A manual switch
+      // reverses only this local day or night, including across reloads.
+      const themeKey = "lotus-theme-until";
+      let overrideUntil = 0;
+      try {
+        overrideUntil = Number(localStorage.getItem(themeKey));
+      } catch {}
+      function localPeriod() {
+        const now = new Date();
+        const hour = now.getHours();
+        const day = hour >= 6 && hour < 18;
+        const until = now.setHours(day ? 18 : hour < 6 ? 6 : 30, 0, 0, 0);
+        const light = day !== (overrideUntil === until);
+        return { until, theme: light ? "light" : "dark" };
+      }
+      document.documentElement.dataset.theme = localPeriod().theme;
+    </script>
     <link rel="icon" href="mark.svg" />
-    <link rel="stylesheet" href="style.css?v=6.2.0" />
-    <link rel="stylesheet" href="hero.css?v=6.2.0" />
-    <script defer src="app.js?v=6.2.0-release1"></script>
-    <script type="module" src="pond.js?v=6.2.0"></script>
-    <script type="module" src="evening.js?v=6.2.0"></script>
+    <link rel="stylesheet" href="style.css?v=6.4.1" />
+    <link rel="stylesheet" href="hero.css?v=6.4.1" />
+    <script defer src="app.js?v=6.4.1"></script>
+    <script type="module" src="pond.js?v=6.4.1"></script>
   </head>
   <body>
     <svg style="display: none" xmlns="http://www.w3.org/2000/svg">
@@ -62,6 +79,20 @@
             ><a href="#faq" data-fa="پرسش‌ها">FAQ</a>
           </nav>
           <div class="tools">
+            <button id="theme" type="button" aria-label="Switch to dark mode">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  class="moon"
+                  d="M20.7 14.2A9.1 9.1 0 0 1 9.8 3.3a9 9 0 1 0 10.9 10.9Z"
+                />
+                <g class="sun">
+                  <circle cx="12" cy="12" r="4.3" />
+                  <path
+                    d="M12 1v2.5M12 20.5V23M1 12h2.5M20.5 12H23M4.2 4.2 6 6m12 12 1.8 1.8M4.2 19.8 6 18M18 6l1.8-1.8"
+                  />
+                </g>
+              </svg>
+            </button>
             <button id="lang" hidden>
               <svg><use href="#globe" /></svg><span>فارسی</span>
             </button>
@@ -370,57 +401,6 @@
           </details>
         </div>
       </section>
-      <section id="workspace" aria-labelledby="inside-title">
-        <canvas id="nightSky" aria-hidden="true"></canvas>
-        <canvas id="lights" aria-hidden="true"></canvas>
-        <div class="wrap exhibit">
-          <div class="look">
-            <div class="overline" data-fa="نسخهٔ دسکتاپ">Desktop preview</div>
-            <h2 id="inside-title" data-fa="داخل لوتوس">Inside Lotus.</h2>
-            <div class="view-tabs">
-              <button>
-                <svg viewBox="0 0 24 24">
-                  <path d="m3 10 9-7 9 7v10h-6v-7H9v7H3Z" /></svg
-                ><span data-fa="خانه">Home</span>
-              </button>
-              <button>
-                <svg><use href="#route" /></svg
-                ><span data-fa="نقشهٔ مسیر">Routing map</span>
-              </button>
-              <button>
-                <svg viewBox="0 0 24 24">
-                  <path d="M3 6h17m-4-4 4 4-4 4M3 17h17m-4-4 4 4-4 4" /></svg
-                ><span data-fa="جریان">Flow</span>
-              </button>
-              <button>
-                <svg><use href="#chart" /></svg
-                ><span data-fa="ترافیک">Traffic</span>
-              </button>
-            </div>
-            <p id="caption" aria-live="polite"></p>
-          </div>
-          <div class="showcase">
-            <button id="browse" aria-haspopup="dialog">
-              <img
-                id="still"
-                width="1280"
-                height="800"
-                loading="lazy"
-                src="views/home.webp"
-                alt=""
-              />
-              <span class="enlarge"
-                ><svg viewBox="0 0 24 24">
-                  <path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5" /></svg
-                ><span data-fa="بزرگ‌نمایی">Enlarge</span></span
-              >
-            </button>
-          </div>
-        </div>
-        <button id="nightPause" aria-label="Pause motion">
-          <svg><use href="#pause" /></svg>
-        </button>
-      </section>
     </main>
     <footer>
       <div class="wrap footer-content">
@@ -438,7 +418,7 @@
         <div class="gallery-brand">
           <img src="mark.svg" alt="" width="31" /><strong
             id="galleryTitle"
-            dir="ltr"
+            dir="auto"
           ></strong>
         </div>
         <div class="gallery-tools">
@@ -453,28 +433,32 @@
       </div>
       <div class="shots">
         <img
-          src="views/home.webp"
+          data-light="views/home.webp"
+          data-dark="views/home-dark.webp"
           width="1280"
           height="800"
           loading="lazy"
           alt="Lotus home"
           hidden
         /><img
-          src="views/routing.webp"
+          data-light="views/routing.webp"
+          data-dark="views/routing-dark.webp"
           width="1280"
           height="800"
           loading="lazy"
           alt="Lotus routing"
           hidden
         /><img
-          src="views/flow.webp"
+          data-light="views/flow.webp"
+          data-dark="views/flow-dark.webp"
           width="1280"
           height="800"
           loading="lazy"
           alt="Lotus flow"
           hidden
         /><img
-          src="views/traffic-chart.webp"
+          data-light="views/traffic-chart.webp"
+          data-dark="views/traffic-chart-dark.webp"
           width="1280"
           height="800"
           loading="lazy"
